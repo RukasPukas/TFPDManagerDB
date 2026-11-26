@@ -164,7 +164,7 @@ public class FireEvent
         dispatchSection.add(hourExamplePrompt, 2, 2);
         
         Text uitilzedAssets = new Text("Utilized Apparatus:");
-        uitilzedAssets.setFill(Styling.logoGradient());
+        uitilzedAssets.setFill(Styling.fireGradient());
         uitilzedAssets.setFont(Font.font("Menlo",FontWeight.BOLD,18));
         GridPane.setMargin(uitilzedAssets, new Insets(0, 15, 50, 0));
         
@@ -309,26 +309,78 @@ public class FireEvent
             return cell;
         });
         
+        //--------------------------------------------------------------------working here-----------------------------------------------------
+        
         Text mutualAidPrompt = new Text("Mutual Aid:");
         mutualAidPrompt.setFill(Styling.fireGradient());
         mutualAidPrompt.setFont(Font.font("Menlo",FontWeight.BOLD,18));
         GridPane.setMargin(mutualAidPrompt, new Insets(0, 15, 25, 0));
         
-		CheckBox mutualAidCB = new CheckBox("Mutual aid associated with this run?");
-		mutualAidCB.setSelected(false);
+        ObservableList<String> MACBoxList =FXCollections.observableArrayList("None", "Given","Received");
+        ComboBox<String> MACBox =new ComboBox<>(MACBoxList);
+		MACBox.getSelectionModel().select(0);;
+		MACBox.setMaxWidth(300);
+		MACBox.setCursor(Cursor.HAND);
+        GridPane.setMargin(MACBox, new Insets(0, 15, 0, 10));
+        MACBox.setStyle("-fx-font-family: 'Menlo';" +"-fx-font-weight: bold;" +"-fx-font-size: 14px;");
 
 
-    	ObservableList<String> selectableEMSMA = PopulateLists.fdListsService();
-		ComboBox<String> mutualAidComboBox = new ComboBox<>(selectableEMSMA);
-		mutualAidComboBox.getSelectionModel().clearSelection();
-		mutualAidComboBox.setPromptText("Select Mutual Aid Department:");
-		mutualAidComboBox.setPrefWidth(300);
-		mutualAidComboBox.setCursor(Cursor.HAND);
-        GridPane.setMargin(mutualAidComboBox, new Insets(0, 0, 0, 0));
-        mutualAidComboBox.setStyle("-fx-font-family: 'Menlo';" +"-fx-font-weight: bold;" +"-fx-font-size: 14px;");
-		mutualAidComboBox.disableProperty().bind(mutualAidCB.selectedProperty().not());
-		
-		
+        
+    	ObservableList<String> selectableFDMA = PopulateLists.fdListsService();
+        ListView<String> allFDsList =new ListView<>(selectableFDMA);
+        allFDsList.setMinSize(300, 150);
+        allFDsList.setPrefSize(300, 150);
+        allFDsList.setMaxSize(300, 150);
+        allFDsList.getSelectionModel().setSelectionMode(SelectionMode.MULTIPLE);
+        allFDsList.setStyle(
+                "-fx-selection-bar: #39414d;" +
+                "-fx-selection-bar-non-focused: #d4000e;" +
+                "-fx-selection-bar-text: white;"
+        );
+        GridPane.setMargin(allFDsList, new Insets(75, 30, 0, 25));
+        allFDsList.setCellFactory(listView -> //for selection of multiple list cells members
+        {
+            ListCell<String> cell = new ListCell<>()
+            {
+                protected void updateItem(String item, boolean empty)
+                {
+                    super.updateItem(item, empty);
+
+                    if (empty || item == null)
+                    {
+                        setText(null);
+                    }
+                    else
+                    {
+                        setText(item);
+                    }
+                }
+            };
+
+            cell.addEventFilter(MouseEvent.MOUSE_PRESSED, event ->
+            {
+                if (!cell.isEmpty())
+                {
+                    int index = cell.getIndex();
+
+                    if (allFDsList.getSelectionModel().isSelected(index))
+                    {
+                    	allFDsList.getSelectionModel().clearSelection(index);
+                    }
+                    else
+                    {
+                    	allFDsList.getSelectionModel().select(index);
+                    }
+
+                    event.consume();
+                }
+            });
+           
+            
+            return cell;
+        });
+        allFDsList.disableProperty().bind(MACBox.getSelectionModel().selectedIndexProperty().isEqualTo(0));
+		//----------------------------------------------------------------------------------------------------------------------------------------
         Text pdRequestPrompt = new Text("Requested by PD:");
         pdRequestPrompt.setFill(Styling.fireGradient());
         pdRequestPrompt.setFont(Font.font("Menlo",FontWeight.BOLD,18));
@@ -357,8 +409,8 @@ public class FireEvent
         fireCommandGPaneSection.add(additionalResponderPrompt, 2, 0);
         fireCommandGPaneSection.add(allPersonellList, 3, 0);
         fireCommandGPaneSection.add(mutualAidPrompt, 0, 1);
-        fireCommandGPaneSection.add(mutualAidCB, 1, 1);
-        fireCommandGPaneSection.add(mutualAidComboBox, 1, 2);
+        fireCommandGPaneSection.add(MACBox, 1, 1);
+        fireCommandGPaneSection.add(allFDsList, 1, 2);
         fireCommandGPaneSection.add(pdRequestPrompt, 3, 2);
         fireCommandGPaneSection.add(pdCB, 3, 3);
         fireCommandGPaneSection.add(pdComboBox, 3, 4);

@@ -7,6 +7,7 @@ import javafx.scene.Group;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
+import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 import javafx.scene.control.Alert.AlertType;
 import javafx.scene.image.Image;
@@ -170,7 +171,7 @@ public class Main extends Application {
 		root.getChildren().add(passwordPrompt);
 		
 //login field
-		TextField passwordTF = new TextField();
+		PasswordField passwordTF = new PasswordField();
 		passwordTF.setLayoutX(120);
 		passwordTF.setLayoutY(525);
 		passwordTF.setPrefWidth(250);

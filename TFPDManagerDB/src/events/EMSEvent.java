@@ -125,14 +125,16 @@ public class EMSEvent
         Text datePickerLabel = new Text("Select Date of Run:");
         datePickerLabel.setFill(Styling.logoGradient());
         datePickerLabel.setFont(Font.font("Menlo",FontWeight.BOLD,18));
-        GridPane.setMargin(datePickerLabel, new Insets(0, 15, 50, 0));
+        GridPane.setMargin(datePickerLabel, new Insets(0, 0, 50, 0));
         
         DatePicker eventDatePicker = new DatePicker();
         eventDatePicker.getEditor().setFont(Font.font("Menlo", FontWeight.BOLD, 14));
+        
 
 		// column -> Row
         dispatchSection.add(datePickerLabel, 0, 1);
         dispatchSection.add(eventDatePicker, 1, 1);
+
         
         //-------------------------------------------end Row 2-----------------------------------------------------------
         
@@ -321,27 +323,78 @@ public class EMSEvent
 
             return cell;
         });
-        
+//----------------------------------------------------------working here-----------------------------------------------------------------------------    
         Text mutualAidPrompt = new Text("Mutual Aid:");
         mutualAidPrompt.setFill(Styling.logoGradient());
         mutualAidPrompt.setFont(Font.font("Menlo",FontWeight.BOLD,18));
         GridPane.setMargin(mutualAidPrompt, new Insets(0, 15, 25, 0));
-        
-		CheckBox mutualAidCB = new CheckBox("Mutual aid associated with this run?");
-		mutualAidCB.setSelected(false);
+
+		
+	        ObservableList<String> MACBoxList =FXCollections.observableArrayList("None", "Given","Received");
+	        ComboBox<String> MACBox =new ComboBox<>(MACBoxList);
+			MACBox.getSelectionModel().select(0);;
+			MACBox.setMaxWidth(300);
+			MACBox.setCursor(Cursor.HAND);
+	        GridPane.setMargin(MACBox, new Insets(0, 15, 0, 10));
+	        MACBox.setStyle("-fx-font-family: 'Menlo';" +"-fx-font-weight: bold;" +"-fx-font-size: 14px;");
 
 
-    	ObservableList<String> selectableEMSMA = PopulateLists.populateEMSMAService();
-		ComboBox<String> mutualAidComboBox = new ComboBox<>(selectableEMSMA);
-		mutualAidComboBox.getSelectionModel().clearSelection();
-		mutualAidComboBox.setPromptText("Select Mutual Aid Department:");
-		mutualAidComboBox.setPrefWidth(300);
-		mutualAidComboBox.setCursor(Cursor.HAND);
-        GridPane.setMargin(mutualAidComboBox, new Insets(0, 0, 0, 0));
-        mutualAidComboBox.setStyle("-fx-font-family: 'Menlo';" +"-fx-font-weight: bold;" +"-fx-font-size: 14px;");
-		mutualAidComboBox.disableProperty().bind(mutualAidCB.selectedProperty().not());
-		
-		
+	        
+	    	ObservableList<String> selectableEMSMA = PopulateLists.populateEMSMAService();
+	        ListView<String> allEMSMAList =new ListView<>(selectableEMSMA);
+	        allEMSMAList.setMinSize(300, 150);
+	        allEMSMAList.setPrefSize(300, 150);
+	        allEMSMAList.setMaxSize(300, 150);
+	        allEMSMAList.getSelectionModel().setSelectionMode(SelectionMode.MULTIPLE);
+	        allEMSMAList.setStyle(
+	                "-fx-selection-bar: #39414d;" +
+	                "-fx-selection-bar-non-focused: #d4000e;" +
+	                "-fx-selection-bar-text: white;"
+	        );
+	        GridPane.setMargin(allEMSMAList, new Insets(75, 30, 0, 25));
+	        allEMSMAList.setCellFactory(listView -> //for selection of multiple list cells members
+	        {
+	            ListCell<String> cell = new ListCell<>()
+	            {
+	                protected void updateItem(String item, boolean empty)
+	                {
+	                    super.updateItem(item, empty);
+
+	                    if (empty || item == null)
+	                    {
+	                        setText(null);
+	                    }
+	                    else
+	                    {
+	                        setText(item);
+	                    }
+	                }
+	            };
+
+	            cell.addEventFilter(MouseEvent.MOUSE_PRESSED, event ->
+	            {
+	                if (!cell.isEmpty())
+	                {
+	                    int index = cell.getIndex();
+
+	                    if (allEMSMAList.getSelectionModel().isSelected(index))
+	                    {
+	                    	allEMSMAList.getSelectionModel().clearSelection(index);
+	                    }
+	                    else
+	                    {
+	                    	allEMSMAList.getSelectionModel().select(index);
+	                    }
+
+	                    event.consume();
+	                }
+	            });
+	           
+	            
+	            return cell;
+	        });
+	        allEMSMAList.disableProperty().bind(MACBox.getSelectionModel().selectedIndexProperty().isEqualTo(0));
+		//-------------------------------------------------------------------------------------------------------------------------------
         Text pdRequestPrompt = new Text("Requested by PD:");
         pdRequestPrompt.setFill(Styling.logoGradient());
         pdRequestPrompt.setFont(Font.font("Menlo",FontWeight.BOLD,18));
@@ -368,8 +421,8 @@ public class EMSEvent
         EMSCallLeadSectionGP.add(additionalEMSPrompt, 2, 0);
         EMSCallLeadSectionGP.add(allPersonellList, 3, 0);
         EMSCallLeadSectionGP.add(mutualAidPrompt, 0, 1);
-        EMSCallLeadSectionGP.add(mutualAidCB, 1, 1);
-        EMSCallLeadSectionGP.add(mutualAidComboBox, 1, 2);
+        EMSCallLeadSectionGP.add(MACBox, 1, 1);
+        EMSCallLeadSectionGP.add(allEMSMAList, 1, 2);
         EMSCallLeadSectionGP.add(pdRequestPrompt, 3, 2);
         EMSCallLeadSectionGP.add(pdCB, 3, 3);
         EMSCallLeadSectionGP.add(pdComboBox, 3, 4);

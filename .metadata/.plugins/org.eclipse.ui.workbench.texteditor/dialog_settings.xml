@@ -9,6 +9,8 @@
 		<item key="incremental" value="false"/>
 		<item key="isRegEx" value="false"/>
 		<list key="findhistory">
+			<item value="cb"/>
+			<item value="appa"/>
 			<item value="callInformationArea"/>
 			<item value="Illegal"/>
 			<item value="inset"/>

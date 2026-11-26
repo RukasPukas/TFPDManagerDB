@@ -1,0 +1,13 @@
+package events;
+
+public class Snippet {
+	ObservableList<String> MACBoxList =
+	        FXCollections.observableArrayList(
+	                "Given",
+	                "Received"
+	        );
+	
+	ComboBox<String> MACBox =
+	        new ComboBox<>(MACBoxList);
+}
+
