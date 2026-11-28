@@ -1,226 +1,111 @@
-0:40:13 Tab3 StartNav180 #typed
-0:40:13 Tab3 FinishNav180
-0:40:13 Tab3 PageLoad
-0:41:14 Tab3 StartNav181 #typed
-0:41:14 Tab3 FinishNav181
-0:41:14 Tab3 PageLoad
-0:41:17 Tab3 StartNav182 #typed
-0:41:17 Tab3 FinishNav182
-0:41:17 Tab3 PageLoad
-0:41:27 Tab3 StartNav183 #typed
-0:41:27 Tab3 FinishNav183
-0:41:27 Tab3 PageLoad
-0:41:41 Memory Pressure: Moderate
-0:41:51 Memory Pressure: Moderate
-0:41:59 Memory Pressure: None
-0:42:05 Tab3 StartNav184 #typed
-0:42:05 Tab3 FinishNav184
-0:42:05 Tab3 PageLoad
-0:42:06 Tab3 StartNav185 #typed
-0:42:06 Tab3 FinishNav185
-0:42:06 Tab3 PageLoad
-0:42:06 Tab4 StartNav186 #typed
-0:42:06 Tab4 FinishNav186
-0:42:06 Tab4 PageLoad
-0:42:06 Tab3 StartNav187 #typed
-0:42:06 Tab3 FinishNav187
-0:42:06 Tab3 PageLoad
-0:42:06 Tab4 StartNav188 #typed
-0:42:06 Tab4 FinishNav188
-0:42:06 Tab4 PageLoad
-0:42:07 Tab3 StartNav189 #typed
-0:42:07 Tab3 FinishNav189
-0:42:07 Tab3 PageLoad
-0:42:12 Tab3 StartNav190 #typed
-0:42:12 Tab3 FinishNav190
-0:42:12 Tab3 PageLoad
-0:42:16 Tab3 StartNav191 #typed
-0:42:16 Tab3 FinishNav191
-0:42:16 Tab3 PageLoad
-0:42:16 Tab3 StartNav192 #typed
-0:42:16 Tab3 FinishNav192
-0:42:16 Tab3 PageLoad
-0:42:17 Tab3 StartNav193 #typed
-0:42:17 Tab3 FinishNav193
-0:42:17 Tab3 PageLoad
-0:42:22 Tab3 StartNav194 #typed
-0:42:22 Tab3 FinishNav194
-0:42:22 Tab3 PageLoad
-0:42:24 Tab3 StartNav195 #typed
-0:42:24 Tab3 FinishNav195
-0:42:24 Tab3 PageLoad
-0:42:26 Tab3 StartNav196 #typed
-0:42:26 Tab3 FinishNav196
-0:42:26 Tab3 PageLoad
-0:42:30 Tab3 StartNav197 #typed
-0:42:30 Tab3 FinishNav197
-0:42:30 Tab3 PageLoad
-0:42:34 Tab3 StartNav198 #typed
-0:42:34 Tab3 FinishNav198
-0:42:34 Tab3 PageLoad
-0:42:37 Tab3 StartNav199 #typed
-0:42:37 Tab3 FinishNav199
-0:42:37 Tab3 PageLoad
-0:42:37 Tab3 StartNav200 #typed
-0:42:37 Tab3 FinishNav200
-0:42:37 Tab3 PageLoad
-0:42:39 Tab3 StartNav201 #typed
-0:42:39 Tab3 FinishNav201
-0:42:39 Tab3 PageLoad
-0:42:40 Tab3 StartNav202 #typed
-0:42:40 Tab3 FinishNav202
-0:42:40 Tab3 PageLoad
-0:42:44 Tab3 StartNav203 #typed
-0:42:44 Tab3 FinishNav203
-0:42:44 Tab3 PageLoad
-0:42:46 Tab3 StartNav204 #typed
-0:42:46 Tab3 FinishNav204
-0:42:46 Tab3 PageLoad
-0:42:47 Tab3 StartNav205 #typed
-0:42:47 Tab3 FinishNav205
-0:42:47 Tab3 PageLoad
-0:42:57 Tab3 StartNav206 #typed
-0:42:57 Tab3 FinishNav206
-0:42:57 Tab3 PageLoad
-0:43:03 Tab3 StartNav207 #typed
-0:43:03 Tab3 FinishNav207
-0:43:03 Tab3 PageLoad
-0:43:04 Tab3 StartNav208 #typed
-0:43:04 Tab3 FinishNav208
-0:43:04 Tab3 PageLoad
-0:43:06 Tab3 StartNav209 #typed
-0:43:06 Tab3 FinishNav209
-0:43:06 Tab3 PageLoad
-0:43:08 Tab3 StartNav210 #typed
-0:43:08 Tab3 FinishNav210
-0:43:08 Tab3 PageLoad
-0:43:10 Tab3 StartNav211 #typed
-0:43:10 Tab3 FinishNav211
-0:43:10 Tab3 PageLoad
-0:43:11 Tab3 StartNav212 #typed
-0:43:11 Tab3 FinishNav212
-0:43:11 Tab3 PageLoad
-0:43:13 Tab3 StartNav213 #typed
-0:43:13 Tab3 FinishNav213
-0:43:13 Tab3 PageLoad
-0:43:15 Tab3 StartNav214 #typed
-0:43:15 Tab3 FinishNav214
-0:43:15 Tab3 PageLoad
-0:43:17 Tab3 StartNav215 #typed
-0:43:17 Tab3 FinishNav215
-0:43:17 Tab3 PageLoad
-0:43:19 Tab3 StartNav216 #typed
-0:43:19 Tab3 FinishNav216
-0:43:19 Tab3 PageLoad
-0:43:20 Tab3 StartNav217 #typed
-0:43:20 Tab3 FinishNav217
-0:43:20 Tab3 PageLoad
-0:43:24 Tab3 StartNav218 #typed
-0:43:24 Tab3 FinishNav218
-0:43:24 Tab3 PageLoad
-0:43:26 Tab3 StartNav219 #typed
-0:43:26 Tab3 FinishNav219
-0:43:26 Tab3 PageLoad
-0:43:27 Tab3 StartNav220 #typed
-0:43:27 Tab3 FinishNav220
-0:43:27 Tab3 PageLoad
-0:43:29 Tab3 StartNav221 #typed
-0:43:29 Tab3 FinishNav221
-0:43:29 Tab3 PageLoad
-0:43:30 Tab3 StartNav222 #typed
-0:43:30 Tab3 FinishNav222
-0:43:30 Tab3 PageLoad
-0:43:31 Tab3 StartNav223 #typed
-0:43:31 Tab3 FinishNav223
-0:43:31 Tab3 PageLoad
-0:43:33 Tab3 StartNav224 #typed
-0:43:33 Tab3 FinishNav224
-0:43:33 Tab3 PageLoad
-0:43:34 Tab3 StartNav225 #typed
-0:43:34 Tab3 FinishNav225
-0:43:34 Tab3 PageLoad
-0:43:34 Tab3 StartNav226 #typed
-0:43:34 Tab3 FinishNav226
-0:43:34 Tab3 PageLoad
-0:43:38 Tab3 StartNav227 #typed
-0:43:38 Tab3 FinishNav227
-0:43:38 Tab3 PageLoad
-0:43:43 Tab3 StartNav228 #typed
-0:43:43 Tab3 FinishNav228
-0:43:43 Tab3 PageLoad
-0:43:46 Tab3 StartNav229 #typed
-0:43:46 Tab3 FinishNav229
-0:43:46 Tab3 PageLoad
-0:43:48 Tab3 StartNav230 #typed
-0:43:48 Tab3 FinishNav230
-0:43:48 Tab3 PageLoad
-0:43:53 Tab3 StartNav231 #typed
-0:43:53 Tab3 FinishNav231
-0:43:53 Tab3 PageLoad
-0:44:01 Tab3 StartNav232 #typed
-0:44:01 Tab3 FinishNav232
-0:44:01 Tab3 PageLoad
-0:44:04 Tab3 StartNav233 #typed
-0:44:04 Tab3 FinishNav233
-0:44:04 Tab3 PageLoad
-0:44:06 Tab3 StartNav234 #typed
-0:44:06 Tab3 FinishNav234
-0:44:06 Tab3 PageLoad
-0:44:09 Tab3 StartNav235 #typed
-0:44:09 Tab3 FinishNav235
-0:44:09 Tab3 PageLoad
-0:44:11 Tab3 StartNav236 #typed
-0:44:11 Tab3 FinishNav236
-0:44:11 Tab3 PageLoad
-0:44:13 Tab3 StartNav237 #typed
-0:44:13 Tab3 FinishNav237
-0:44:13 Tab3 PageLoad
-0:44:16 Tab3 StartNav238 #typed
-0:44:16 Tab3 FinishNav238
-0:44:16 Tab3 PageLoad
-0:44:18 Tab3 StartNav239 #typed
-0:44:18 Tab3 FinishNav239
-0:44:18 Tab3 PageLoad
-0:44:25 Tab3 StartNav240 #typed
-0:44:25 Tab3 FinishNav240
-0:44:25 Tab3 PageLoad
-0:44:27 Tab3 StartNav241 #typed
-0:44:27 Tab3 FinishNav241
-0:44:27 Tab3 PageLoad
-0:44:32 Tab3 StartNav242 #typed
-0:44:32 Tab3 FinishNav242
-0:44:32 Tab3 PageLoad
-0:44:48 Memory Pressure: Moderate
-0:44:50 Memory Pressure: None
-0:44:52 Tab3 StartNav243 #typed
-0:44:52 Tab3 FinishNav243
-0:44:52 Tab3 PageLoad
-0:44:53 Tab3 StartNav244 #typed
-0:44:53 Tab3 FinishNav244
-0:44:53 Tab3 PageLoad
-0:45:01 Tab3 StartNav245 #typed
-0:45:01 Tab3 FinishNav245
-0:45:01 Tab3 PageLoad
-0:47:35 Tab3 StartNav246 #typed
-0:47:35 Tab3 FinishNav246
-0:47:35 Tab3 PageLoad
-0:47:35 Tab3 StartNav247 #typed
-0:47:35 Tab3 FinishNav247
-0:47:35 Tab3 PageLoad
-0:47:37 Memory Pressure: Moderate
-0:47:41 Memory Pressure: None
-0:47:43 Memory Pressure: Moderate
-0:47:45 Memory Pressure: None
-0:47:47 Memory Pressure: Moderate
-0:47:57 Memory Pressure: Moderate
-0:48:03 Memory Pressure: None
-1:06:35 Tab3 StartNav248 #typed
-1:06:35 Tab3 FinishNav248
-1:06:35 Tab3 PageLoad
-1:06:36 Tab3 StartNav249 #typed
-1:06:36 Tab3 FinishNav249
-1:06:36 Tab3 PageLoad
-1:06:37 Tab3 StartNav250 #typed
-1:06:37 Tab3 FinishNav250
-1:06:37 Tab3 PageLoad
-1:06:38 Microsoft.Shutdown.OnWindowClosing
+0:46:57 Microsoft.UnloadController.HasCompletedUnloadProcessing_False
+0:46:57 Microsoft.Shutdown.TabStripModel.CloseAllTabs
+0:46:57 Microsoft.Shutdown.TabStripModel.CloseTabs
+0:46:57 Microsoft.Shutdown.TabStripModel.CloseTabs_EdgeBeforeClosingAllTabs
+0:46:57 Microsoft.Shutdown.TabStripModel.InternalCloseTabsImpl
+0:46:57 Microsoft.Shutdown.TabStripModel.InternalCloseTabsImpl_TabClosable
+0:46:57 Microsoft.Shutdown.TabStripModel.InternalCloseTabsImpl_ClosingAll
+0:46:57 Microsoft.Shutdown.TabStripModel.CloseWebContentses
+0:46:57 Microsoft.Shutdown.TabStripModel.CloseWebContentses_FastShutdown
+0:46:57 Tab16 RenderProcessGone
+0:46:57 Microsoft.UnloadController.ClearUnloadState
+0:46:57 Microsoft.Shutdown.TabStripModel.RunUnloadListenerBeforeClosing_false
+0:46:57 Microsoft.Shutdown.TabStripModel.InternalCloseTabsImpl_ClosedAll
+0:46:57 Microsoft.Shutdown.TabStripModel.SendDetachWebContentsNotifications
+0:46:57 Microsoft.UnloadController.ClearUnloadState
+0:46:57 Browser16 Close Tab16 at 0
+0:46:57 Microsoft.Shutdown.OnWindowClosing
+0:46:57 Microsoft.UnloadController.IsUnclosableApp_IsNotWebApp
+0:46:57 Microsoft.UnloadController.HasCompletedUnloadProcessing_True
+0:46:57 Microsoft.Shutdown.OnWindowClosing_MaybeClearBrowsingDataOnExit
+0:46:57 Microsoft.Shutdown.OnWindowClosing_ClearBrowsingDataOnExitNotInProgress
+0:46:57 Microsoft.Shutdown.OnWindowClosingPostClearBrowsingData_NoBrowsingDataCleared
+0:46:57 Widget Closed: WebView2MinimalFrame
+0:46:57 Microsoft.UnloadController.TabStripEmpty
+0:46:57 Widget Closed: WebView2MinimalFrame
+0:46:57 Microsoft.UnloadController.HasCompletedUnloadProcessing_True
+0:46:57 Microsoft.Shutdown.OnWindowClosing
+0:46:57 Microsoft.Shutdown.OnWindowClosing_DeleteScheduled
+0:46:57 Microsoft.Browser_Removed
+0:46:57 Widget Closed: WebView2MinimalFrame
+0:47:03 Tab15 StartNav348 #typed
+0:47:03 Tab15 FinishNav348
+0:47:03 Tab15 PageLoad
+0:47:07 Tab15 StartNav349 #typed
+0:47:07 Tab15 FinishNav349
+0:47:07 Tab15 PageLoad
+0:47:10 Tab15 StartNav350 #typed
+0:47:10 Tab15 FinishNav350
+0:47:10 Tab15 PageLoad
+0:47:10 Tab15 StartNav351 #typed
+0:47:10 Tab15 FinishNav351
+0:47:10 Tab15 PageLoad
+0:47:12 Tab15 StartNav352 #typed
+0:47:12 Tab15 FinishNav352
+0:47:12 Tab15 PageLoad
+0:47:13 Tab15 StartNav353 #typed
+0:47:13 Tab15 FinishNav353
+0:47:13 Tab15 PageLoad
+0:47:18 Tab15 StartNav354 #typed
+0:47:18 Tab15 FinishNav354
+0:47:18 Tab15 PageLoad
+0:47:39 Tab15 StartNav355 #typed
+0:47:39 Tab15 FinishNav355
+0:47:39 Tab15 PageLoad
+0:47:45 Tab15 StartNav356 #typed
+0:47:46 Tab15 FinishNav356
+0:47:46 Tab15 PageLoad
+0:48:03 Memory Pressure: Moderate
+0:48:05 Memory Pressure: None
+0:48:16 Tab15 StartNav357 #typed
+0:48:16 Tab15 FinishNav357
+0:48:16 Tab15 PageLoad
+0:48:28 Tab15 StartNav358 #typed
+0:48:28 Tab15 FinishNav358
+0:48:28 Tab15 PageLoad
+0:48:29 Tab15 StartNav359 #typed
+0:48:29 Tab15 FinishNav359
+0:48:29 Tab15 PageLoad
+0:48:30 Tab15 StartNav360 #typed
+0:48:30 Tab15 FinishNav360
+0:48:30 Tab15 PageLoad
+0:48:36 Tab15 StartNav361 #typed
+0:48:36 Tab15 FinishNav361
+0:48:36 Tab15 PageLoad
+0:48:36 Tab15 StartNav362 #typed
+0:48:36 Tab15 FinishNav362
+0:48:36 Tab15 PageLoad
+0:48:37 Tab15 StartNav363 #typed
+0:48:37 Tab15 FinishNav363
+0:48:37 Tab15 PageLoad
+0:48:38 Tab15 StartNav364 #typed
+0:48:38 Tab15 FinishNav364
+0:48:38 Tab15 PageLoad
+0:48:39 Tab15 StartNav365 #typed
+0:48:39 Tab15 FinishNav365
+0:48:39 Tab15 PageLoad
+0:48:40 Tab15 StartNav366 #typed
+0:48:40 Tab15 FinishNav366
+0:48:40 Tab15 PageLoad
+0:48:41 Tab15 StartNav367 #typed
+0:48:41 Tab15 FinishNav367
+0:48:41 Tab15 PageLoad
+0:48:42 Tab15 StartNav368 #typed
+0:48:42 Tab15 FinishNav368
+0:48:42 Tab15 PageLoad
+0:48:50 Tab15 StartNav369 #typed
+0:48:50 Tab15 FinishNav369
+0:48:50 Tab15 PageLoad
+0:48:57 Tab15 StartNav370 #typed
+0:48:57 Tab15 FinishNav370
+0:48:57 Tab15 PageLoad
+0:48:59 Tab15 StartNav371 #typed
+0:48:59 Tab15 FinishNav371
+0:48:59 Tab15 PageLoad
+0:49:01 Tab15 StartNav372 #typed
+0:49:01 Tab15 FinishNav372
+0:49:01 Tab15 PageLoad
+0:49:02 Tab15 StartNav373 #typed
+0:49:02 Tab15 FinishNav373
+0:49:02 Tab15 PageLoad
+0:50:02 Microsoft.Shutdown.OnWindowClosing

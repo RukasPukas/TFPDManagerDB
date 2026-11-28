@@ -98,15 +98,35 @@ public class EventHub
 			}
 			
 		});
+		
+		Button gearWashingButton = new Button ("Turnout Gear Wash Record");
+		gearWashingButton.setStyle("-fx-background-color: #828782;");
+		gearWashingButton.setOnMouseEntered(event -> gearWashingButton.setStyle("-fx-background-color: #949c95;"));
+		gearWashingButton.setOnMouseExited(event -> gearWashingButton.setStyle("-fx-background-color: #828782;"));
+		gearWashingButton.setTextFill(Color.WHITE);
+		gearWashingButton.setOnMouseClicked(event -> 
+		{
+			try 
+			{
+				System.out.println(enteredUsername + " pressed add Turnout Gear Washing Event Button");
+				TurnoutGearWashRecord.trainingEventInitalizer(enteredUsername, userSecurityLevel, mainArea, navBar, root, scene);
+			} 
+			catch (SQLException e) 
+			{
+				System.out.println("Failed to load database for gear wash log,");
+				e.printStackTrace();
+			}
+			
+		});
 
 	    
 	    
-		mainArea.getChildren().addAll(fireButton,emsButton,trainingButton);
+		mainArea.getChildren().addAll(fireButton,emsButton,trainingButton, gearWashingButton);
 
 		
 		Button[] EventHubButtons = 
 			{
-				fireButton, emsButton , trainingButton
+				fireButton, emsButton , trainingButton , gearWashingButton
 	        };
 
 	for (Button button : EventHubButtons) 

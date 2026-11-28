@@ -334,4 +334,36 @@ public class PopulateLists
 
 	    return selectableMainTrainingTypes;
 	}
+	
+	public static ObservableList<String> gearWashReasons() throws SQLException
+	{
+	    ObservableList<String> selectableGearWashReasons =  FXCollections.observableArrayList();
+
+
+		    
+	        String gearWashReasonsSQL = """
+	                SELECT washingReason
+	                FROM gearwashreasons
+	                WHERE washingReason IS NOT NULL
+	                ORDER BY washingReason ASC
+	                """;
+
+	        
+	        try (Connection connection = DatabaseConnection.getConnection(); 
+	        		PreparedStatement checkStatement = connection.prepareStatement(gearWashReasonsSQL)) 
+	        {
+
+
+	            
+	            try (ResultSet results = checkStatement.executeQuery())
+	            {
+	                while (results.next())
+	                {
+	                	selectableGearWashReasons.add(results.getString("washingReason"));
+	                }
+	            }
+	        }
+
+	    return selectableGearWashReasons;
+	}
 }
