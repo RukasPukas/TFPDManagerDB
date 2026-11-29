@@ -366,4 +366,36 @@ public class PopulateLists
 
 	    return selectableGearWashReasons;
 	}
+	
+	public static ObservableList<String> PRLocationService() throws SQLException
+	{
+	    ObservableList<String> selectablePRLocations =  FXCollections.observableArrayList();
+
+
+		    
+	        String PRLocationSQL = """
+	                SELECT locationName
+	                FROM prLocations
+	                WHERE locationName IS NOT NULL
+	                ORDER BY locationName ASC
+	                """;
+
+	        
+	        try (Connection connection = DatabaseConnection.getConnection(); 
+	        		PreparedStatement checkStatement = connection.prepareStatement(PRLocationSQL)) 
+	        {
+
+
+	            
+	            try (ResultSet results = checkStatement.executeQuery())
+	            {
+	                while (results.next())
+	                {
+	                	selectablePRLocations.add(results.getString("locationName"));
+	                }
+	            }
+	        }
+
+	    return selectablePRLocations;
+	}
 }

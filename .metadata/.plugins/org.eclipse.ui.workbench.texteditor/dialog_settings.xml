@@ -9,6 +9,7 @@
 		<item key="incremental" value="false"/>
 		<item key="isRegEx" value="false"/>
 		<list key="findhistory">
+			<item value="gear"/>
 			<item value="cb"/>
 			<item value="appa"/>
 			<item value="callInformationArea"/>
@@ -23,7 +24,6 @@
 			<item value="root.getChildren().add(mainArea);"/>
 			<item value="##"/>
 			<item value="launchStage"/>
-			<item value="transpo"/>
 		</list>
 		<list key="replacehistory">
 		</list>

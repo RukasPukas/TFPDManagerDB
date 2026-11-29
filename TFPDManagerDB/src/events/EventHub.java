@@ -118,15 +118,35 @@ public class EventHub
 			}
 			
 		});
+		
+		Button PRButton = new Button ("PR Event");
+		PRButton.setStyle("-fx-background-color: #ba60e0;");
+		PRButton.setOnMouseEntered(event -> PRButton.setStyle("-fx-background-color: #ce73f5;"));
+		PRButton.setOnMouseExited(event -> PRButton.setStyle("-fx-background-color: #ba60e0;"));
+		PRButton.setTextFill(Color.WHITE);
+		PRButton.setOnMouseClicked(event -> 
+		{
+			try 
+			{
+				System.out.println(enteredUsername + " pressed add PR Event Button");
+				PREvent.prEventInitializer(enteredUsername, userSecurityLevel, mainArea, navBar, root, scene);
+			} 
+			catch (SQLException e) 
+			{
+				System.out.println("Failed to load database for PR log,");
+				e.printStackTrace();
+			}
+			
+		});
 
 	    
 	    
-		mainArea.getChildren().addAll(fireButton,emsButton,trainingButton, gearWashingButton);
+		mainArea.getChildren().addAll(fireButton,emsButton,trainingButton, gearWashingButton, PRButton);
 
 		
 		Button[] EventHubButtons = 
 			{
-				fireButton, emsButton , trainingButton , gearWashingButton
+				fireButton, emsButton , trainingButton , gearWashingButton, PRButton
 	        };
 
 	for (Button button : EventHubButtons) 
@@ -136,7 +156,7 @@ public class EventHub
 	    button.setFont(Font.font("Menlo", FontWeight.BOLD, 16));
 	    button.setMaxWidth(350);
 	    button.setMaxHeight(50);
-		VBox.setMargin(button, new Insets(50,0,50,0));
+		VBox.setMargin(button, new Insets(30,0,30,0));
 
 
 	    button.setCursor(Cursor.HAND);
