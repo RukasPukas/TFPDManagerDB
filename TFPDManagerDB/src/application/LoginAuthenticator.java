@@ -8,11 +8,8 @@ public class LoginAuthenticator {
 	
 	private LoginAuthenticator() {}
 	
-	public static boolean credentialsAreValid(
-			String userName,
-			String userPassword)
-	
-	throws SQLException {
+public static boolean credentialsAreValid(String userName,String userPassword) throws SQLException 
+	{
 		String sql = 
 				"""
 				SELECT id

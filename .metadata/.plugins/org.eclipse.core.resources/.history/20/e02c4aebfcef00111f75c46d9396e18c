@@ -1,0 +1,5 @@
+package configureLists;
+
+public class DeleteListItemService {
+
+}

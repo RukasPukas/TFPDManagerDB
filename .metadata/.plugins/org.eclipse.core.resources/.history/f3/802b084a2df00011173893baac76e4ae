@@ -1,0 +1,38 @@
+package configureLists;
+
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+
+import application.DatabaseConnection;
+
+public class DeleteListItemService 
+{
+	public static void itemRemover( String columnToEdit, String tableToEdit, String itemToDelete) throws SQLException 
+	{
+		String sql = 
+				"""
+				SELECT = ?
+				FROM = ?
+				WHERE ? = ?
+				LIMIT 1
+				""";
+		
+		try (
+				Connection connection = DatabaseConnection.getConnection();
+				PreparedStatement statement = connection.prepareStatement(sql)
+			)
+		{
+			statement.setString(1, columnToEdit);
+			statement.setString(2,tableToEdit);
+			statement.setString(3,columnToEdit);
+			statement.setString(4, itemToDelete);
+		
+		try(ResultSet results = statement.executeQuery()) {
+			
+		}
+		
+	}
+	}
+}

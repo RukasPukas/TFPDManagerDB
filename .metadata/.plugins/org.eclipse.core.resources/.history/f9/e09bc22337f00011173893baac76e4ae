@@ -1,0 +1,32 @@
+package universal;
+
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.SQLException;
+
+import application.DatabaseConnection;
+
+public class AddListItemService 
+{
+	public static void itemAdder(String columnToEdit, String tableToEdit, String enteredText) throws SQLException
+	{
+		
+	    String checkSql =
+	            "SELECT " + columnToEdit +
+	            " FROM " + tableToEdit +
+	            " WHERE " + columnToEdit + " = ? LIMIT 1";
+	    
+	    String sql =
+	    		"INSERT INTO " + tableToEdit + " (" + columnToEdit + ") VALUES (?)";
+	
+	    try (Connection connection = DatabaseConnection.getConnection(); PreparedStatement statement = connection.prepareStatement(sql))
+	    {
+	        statement.setString(1, enteredText);
+	        System.out.println("Attempting addition of: " + enteredText);
+	
+	        int rowsAdded = statement.executeUpdate();
+	
+	        System.out.println("Rows added: " + rowsAdded);
+	    }
+	}
+}

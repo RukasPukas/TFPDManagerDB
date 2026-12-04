@@ -17,4 +17,5 @@
     <fullyQualifiedTypeName name="javax.swing.GroupLayout.Alignment"/>
     <fullyQualifiedTypeName name="javafx.geometry.Pos"/>
     <fullyQualifiedTypeName name="universal.Styling"/>
+    <fullyQualifiedTypeName name="universal.AddListItemService"/>
 </qualifiedTypeNameHistroy>

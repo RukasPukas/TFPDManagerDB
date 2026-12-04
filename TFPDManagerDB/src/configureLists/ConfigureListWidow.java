@@ -1,6 +1,7 @@
 package configureLists;
 
 import java.sql.SQLException;
+import java.util.Optional;
 
 import application.ForgotPasswordService;
 import application.ForgotUsernameService;
@@ -13,6 +14,7 @@ import javafx.scene.Group;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
+import javafx.scene.control.ButtonType;
 import javafx.scene.control.ListView;
 import javafx.scene.control.TextField;
 import javafx.scene.control.Alert.AlertType;
@@ -27,6 +29,7 @@ import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
 import javafx.scene.text.Text;
 import javafx.stage.Stage;
+import universal.AddListItemService;
 import universal.DisableProgram;
 import universal.EnableProgram;
 import universal.PopulateLists;
@@ -42,6 +45,8 @@ public class ConfigureListWidow
         ObservableList<String> listContent = (null);
         Text listHeader = null;
         String headerContent = null;
+        String tableToEdit = null;
+        String columnToEdit = null;
         
         
         
@@ -74,6 +79,8 @@ public class ConfigureListWidow
     	if(listPopulatorToRun.equals("departmentVehicles"))
     	{
     		headerContent = "Edit Department Apparatus List";
+    		tableToEdit = "fdvehicles";
+    		columnToEdit = "vehicleName";
     		configureListPage.setTitle("Edit Department Vehicles");
     		
     		try 
@@ -260,18 +267,129 @@ public class ConfigureListWidow
     	
     	listHeader = new Text (headerContent);
     	listHolder = new ListView<>(listContent);
+    	final ListView<String> finalListHolder = listHolder;
+    	final String finalTableToEdit = tableToEdit;
+    	final String finalColumnToEdit = columnToEdit;
     	listHeader.setFill(Styling.logoGradient());
     	listHeader.setFont(Font.font("Menlo",FontWeight.BOLD,24));
         VBox.setMargin(listHeader, new Insets(0, 0, 50, 0));
+        
 
+        //add button
+  		Button addButton = new Button("Add Item");
+  		addButton.setFont(Font.font("Menlo", 18));
+  		addButton.setPrefWidth(150);
+  		addButton.setOnMouseEntered(e -> {
+		addButton.setStyle("-fx-background-color: white;");});
+  		addButton.setOnMouseExited(e -> {
+		addButton.setStyle("-fx-text-fill: #364359;");});
+  		VBox.setMargin(addButton, new Insets(25, 0, 0, 0));
+  		addButton.setOnAction(event -> {
+  			
+  			System.out.println("Add item to: " + finalTableToEdit + " table pressed.");
+  			
+  			Alert addItemAlert = new Alert(Alert.AlertType.CONFIRMATION);
+
+  			addItemAlert.setTitle("Add Item");
+  			addItemAlert.setHeaderText("Enter a new item:");
+  			TextField inputField = new TextField();
+  			inputField.setPromptText("Enter new item.");
+  			addItemAlert.getDialogPane().setContent(inputField);
+
+  			Optional<ButtonType> result = addItemAlert.showAndWait();
+  			if (result.isPresent() && result.get() == ButtonType.OK)
+  			{
+  			    String enteredText = inputField.getText().trim();
+  			    System.out.println("User entered: " + enteredText);
+  			    try 
+  			    {
+					AddListItemService.itemAdder(finalColumnToEdit,finalTableToEdit, enteredText);
+    				Alert itemAddedSuccessfully = new Alert(Alert.AlertType.ERROR);
+    				itemAddedSuccessfully.setTitle("Success");
+    				itemAddedSuccessfully.setHeaderText(enteredText + " was added.");
+    				itemAddedSuccessfully.showAndWait();
+    				EnableProgram.enableMainWindow(mainArea, navBar);
+    				configureListPage.close();
+					
+				} 
+  			    catch (SQLException e1)
+  			    {
+      		    	System.out.println("Error modifying the table");
+    				Alert tableNotFound = new Alert(Alert.AlertType.ERROR);
+    				tableNotFound.setTitle("Error loading Table adding item to table method. ");
+    				tableNotFound.setHeaderText("Please contact IT assistance at LukiSoft.");
+    				tableNotFound.showAndWait();
+    				return;
+				}
+  			}
+  			else
+  			{
+  				System.out.println("User backed out of adding item to: " + finalTableToEdit);
+  			}
+  			
+  		});
 		
+      //delete button
+      		Button deleteButton = new Button("Delete Selected");
+      		deleteButton.setFont(Font.font("Menlo", 18));
+      		deleteButton.setPrefWidth(150);
+      		deleteButton.setOnMouseEntered(e -> {
+  			deleteButton.setStyle("-fx-background-color: white;");});
+      		deleteButton.setOnMouseExited(e -> {
+  			deleteButton.setStyle("-fx-text-fill: #364359;");});
+      		VBox.setMargin(deleteButton, new Insets(25, 0, 25, 0));
+      		deleteButton.setOnAction(event -> {
+      		    System.out.println("Delete item from list pressed..");
+      		    
+      		    String itemToDelete = finalListHolder.getSelectionModel().getSelectedItem();
+      		    System.out.println("Item to be deleted: " + itemToDelete);
+      		    System.out.println("Table to be edited: " + finalTableToEdit);
+      		    System.out.println(("Column to be edited: " + finalColumnToEdit));
+      		  Alert confirmationAlert = new Alert(Alert.AlertType.CONFIRMATION);
+      		confirmationAlert.setTitle("Confirm Action");
+      		confirmationAlert.setHeaderText("Are you sure?");
+      		confirmationAlert.setContentText("This action will delete: " + itemToDelete);
+      		Optional<ButtonType> result =confirmationAlert.showAndWait();
+      		if (result.isPresent() && result.get() == ButtonType.OK)
+      		{
+      		    System.out.println("User confirmed deletion of:" + itemToDelete);
 
+      		    try 
+      		    {
+      		    	DeleteListItemService.itemRemover(finalColumnToEdit,finalTableToEdit,itemToDelete);
+      		    	System.out.println(itemToDelete + " was removed.");
+    				Alert itemDeletedSuccessfully = new Alert(Alert.AlertType.ERROR);
+    				itemDeletedSuccessfully.setTitle("Success");
+    				itemDeletedSuccessfully.setHeaderText(itemToDelete + " was removed.");
+    				itemDeletedSuccessfully.showAndWait();
+    				EnableProgram.enableMainWindow(mainArea, navBar);
+    				configureListPage.close();
+    				
+					
+				} 
+      		    catch (SQLException e1) {
+      		    	System.out.println("Error modifying the table");
+    				Alert tableNotFound = new Alert(Alert.AlertType.ERROR);
+    				tableNotFound.setTitle("Error loading Table modification method. ");
+    				tableNotFound.setHeaderText("Please contact IT assistance at LukiSoft.");
+    				tableNotFound.showAndWait();
+    				return;
+      		    	
+					
+				}
+      		    
+      		}
+      		else
+      		{
+      		    System.out.println("User cancelled deleting item.");
+      		}
+      		});
   	
 //cancel button
-		Button cancelButton = new Button("Cancel");
+		Button cancelButton = new Button("Exit");
 		cancelButton.setLayoutX(200);
 		cancelButton.setFont(Font.font("Menlo", 18));
-		cancelButton.setPrefWidth(100);
+		cancelButton.setPrefWidth(150);
 		cancelButton.setOnMouseEntered(e -> {
 			cancelButton.setStyle("-fx-background-color: white;");
 		});
@@ -279,13 +397,15 @@ public class ConfigureListWidow
 			cancelButton.setStyle("-fx-text-fill: #364359;");
 		});
 		cancelButton.setOnAction(event -> {
-		    System.out.println("Forgot User Password Cancel Button Pressed..");
+		    System.out.println("Update List Cancel Button Pressed..");
 		    EnableProgram.enableMainWindow(mainArea, navBar);
 		    configureListPage.close();
 		});
 		
 		ListPageVBox.getChildren().add(listHeader);
 		ListPageVBox.getChildren().add(listHolder);
+		ListPageVBox.getChildren().add(addButton);
+		ListPageVBox.getChildren().add(deleteButton);
 		ListPageVBox.getChildren().add(cancelButton);
 
 		
