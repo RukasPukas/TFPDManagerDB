@@ -1,0 +1,172 @@
+package configureLists;
+
+import java.sql.SQLException;
+
+import application.ForgotPasswordService;
+import application.ForgotUsernameService;
+import jakarta.mail.MessagingException;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
+import javafx.geometry.Insets;
+import javafx.geometry.Pos;
+import javafx.scene.Group;
+import javafx.scene.Scene;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Button;
+import javafx.scene.control.ListView;
+import javafx.scene.control.TextField;
+import javafx.scene.control.Alert.AlertType;
+import javafx.scene.image.Image;
+import javafx.scene.layout.GridPane;
+import javafx.scene.layout.VBox;
+import javafx.scene.paint.Color;
+import javafx.scene.paint.CycleMethod;
+import javafx.scene.paint.LinearGradient;
+import javafx.scene.paint.Stop;
+import javafx.scene.text.Font;
+import javafx.scene.text.FontWeight;
+import javafx.scene.text.Text;
+import javafx.stage.Stage;
+import universal.DisableProgram;
+import universal.EnableProgram;
+import universal.PopulateLists;
+import universal.Styling;
+
+public class ConfigureListWidow
+{
+	 //Establish Stage
+    public static void showWindow(String enteredUsername, int userSecurityLevel, VBox mainArea, VBox navBar, String listPopulatorToRun)
+    {
+
+        ListView<String> listHolder = (null); //new ListView<>(allPersonell);
+        Text listHeader;
+        
+        
+        
+    	DisableProgram.disableMainWindow(mainArea, navBar);
+    	//Establish stage
+    	Stage configureListPage = new Stage();
+    	Group root = new Group();
+    	configureListPage.setOnCloseRequest(event -> {
+        event.consume();});
+    	configureListPage.setWidth(750);
+    	configureListPage.setHeight(750);
+    	configureListPage.setResizable(false);
+		LinearGradient pagreGradient = new LinearGradient(
+		        0, 0,
+		        0, 1,
+		        true,
+		        CycleMethod.NO_CYCLE,
+		        new Stop(0, Color.web("#F7FAFC")),
+		        new Stop(1, Color.web("#234C6B")));
+    	Scene scene = new Scene(root,pagreGradient);
+		Image icon = new Image("TFPDLogoFull.jpg");
+		configureListPage.getIcons().add(icon);
+		
+        VBox ListPageVBox = new VBox();
+        ListPageVBox.prefWidthProperty().bind(scene.widthProperty());
+        ListPageVBox.prefHeightProperty().bind(scene.heightProperty());
+        ListPageVBox.setFillWidth(false);
+        ListPageVBox.setAlignment(Pos.CENTER);
+		
+    	if(listPopulatorToRun.equals("departmentVehicles"))
+    	{
+    		
+    		listHeader = new Text ("Edit Department Apparatus List");
+    		listHeader.setFill(Styling.logoGradient());
+    		
+    		configureListPage.setTitle("Edit Department Vehicles");
+    		try 
+    		{
+				ObservableList<String> allApparati = FXCollections.observableArrayList(PopulateLists.departmentVehicles());
+				listHolder = new ListView<>(allApparati);
+				listHolder.setPrefSize(300, 400);
+			} 
+    		catch (SQLException e) {
+				System.out.println("Error loading apparatus list.");
+				Alert passwordNotUpdatedMessage = new Alert(Alert.AlertType.ERROR);
+				passwordNotUpdatedMessage.setTitle("Error loading apparatus list. ");
+				passwordNotUpdatedMessage.setHeaderText("Please contact IT assistasnce at LukiSoft.");
+				passwordNotUpdatedMessage.showAndWait();
+				return;
+			
+			}
+    	}
+    	else if(listPopulatorToRun.equals("selectDispositionsService"))
+    	{
+    		configureListPage.setTitle("Edit EMS Dispositions");
+    	}
+    	else if(listPopulatorToRun == "populateEMSMAService")
+    	{
+    		configureListPage.setTitle("Edit EMS Mutal Aid Options");
+    	}
+    	else if(listPopulatorToRun == "fdListsService")
+    	{
+    		configureListPage.setTitle("Edit Mutual Aid Fire Departments");
+    	}
+    	else if(listPopulatorToRun == "fireDisposition")
+    	{
+    		configureListPage.setTitle("Edit Fire Dispositions");
+    	}
+    	else if(listPopulatorToRun == "gearWashReasons")
+    	{
+    		configureListPage.setTitle("Edit Gear Wash Reasons");
+    	}
+    	else if(listPopulatorToRun == "selectableDestinations")
+    	{
+    		configureListPage.setTitle("Edit Hospital Destinations");
+    	}
+    	else if(listPopulatorToRun == "policeDepartmentsService")
+    	{
+    		configureListPage.setTitle("Edit Available Police Departments");
+    	}
+    	else if(listPopulatorToRun == "selectablePRLocations")
+    	{
+    		configureListPage.setTitle("Edit Available PR Locations");
+    	}
+    	
+    	else if(listPopulatorToRun == "selectableMainTrainingTypes")
+    	{
+    		configureListPage.setTitle("Edit Available Training Types");
+    	}
+    	
+    	listHeader.setFill(Styling.logoGradient());
+    	listHeader.setFont(Font.font("Menlo",FontWeight.BOLD,18));
+        VBox.setMargin(listHeader, new Insets(0, 0, 50, 0));
+    	
+    	root.getChildren().add(listHeader);
+    	root.getChildren().add(listHolder);
+		
+
+  	
+//cancel button
+		Button cancelButton = new Button("Cancel");
+		cancelButton.setLayoutX(200);
+		cancelButton.setFont(Font.font("Menlo", 18));
+		cancelButton.setPrefWidth(100);
+		cancelButton.setOnMouseEntered(e -> {
+			cancelButton.setStyle("-fx-background-color: white;");
+		});
+		cancelButton.setOnMouseExited(e -> {
+			cancelButton.setStyle("-fx-text-fill: #364359;");
+		});
+		cancelButton.setOnAction(event -> {
+		    System.out.println("Forgot User Password Cancel Button Pressed..");
+		    EnableProgram.enableMainWindow(mainArea, navBar);
+		    configureListPage.close();
+		});
+		
+		ListPageVBox.getChildren().add(listHolder);
+		ListPageVBox.getChildren().add(cancelButton);
+
+		
+		
+		
+//final stage call
+		root.getChildren().add(ListPageVBox);
+		configureListPage.setScene(scene);
+		configureListPage.show();
+		
+    }
+    
+}

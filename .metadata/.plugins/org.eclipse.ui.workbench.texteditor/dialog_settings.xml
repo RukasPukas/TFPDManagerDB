@@ -9,6 +9,10 @@
 		<item key="incremental" value="false"/>
 		<item key="isRegEx" value="false"/>
 		<list key="findhistory">
+			<item value="scene"/>
+			<item value="catch"/>
+			<item value="try"/>
+			<item value=".close"/>
 			<item value="gear"/>
 			<item value="cb"/>
 			<item value="appa"/>
@@ -20,10 +24,6 @@
 			<item value="userInfo"/>
 			<item value="alert"/>
 			<item value="Welcome Email"/>
-			<item value="welcome Email"/>
-			<item value="root.getChildren().add(mainArea);"/>
-			<item value="##"/>
-			<item value="launchStage"/>
 		</list>
 		<list key="replacehistory">
 		</list>

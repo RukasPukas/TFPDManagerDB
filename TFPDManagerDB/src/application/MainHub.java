@@ -1,4 +1,5 @@
 package application;
+import configureLists.ConfigureListsHub;
 
 import javafx.scene.Cursor;
 import javafx.scene.Group;
@@ -171,9 +172,10 @@ public class MainHub
 		Button homeButton = new Button("Main");
 		Button dailyLogButton = new Button("Daily Log");
 		Button reportsButton = new Button("Reports");
+		Button modifyListsButton = new Button("Configure Lists");
 		Button userSettingsButton = new Button("User Settings");
 		Button logOutButton = new Button("Logout");
-		navBar.getChildren().addAll(homeButton,dailyLogButton,reportsButton,userSettingsButton, logOutButton);
+		navBar.getChildren().addAll(homeButton,dailyLogButton,reportsButton, modifyListsButton, userSettingsButton, logOutButton);
 		for (javafx.scene.Node node : navBar.getChildren()) 
 		{
 			
@@ -193,6 +195,30 @@ public class MainHub
 
 		
 		}
+		    
+	    //modifyListsButton
+		    
+		    modifyListsButton.setOnAction(event -> {
+				
+				System.out.println(enteredUsername +" pressed modify lists button.");
+				try 
+				{
+					ConfigureListsHub.configureListsInitializer(enteredUsername, userSecurityLevel, mainArea, navBar, root, scene);
+				} 
+				catch (SQLException e) {
+			    	Alert databaseUnreachable = new Alert(AlertType.INFORMATION);
+			    	databaseUnreachable.setTitle("Database was unable to be retrieved");
+			    	databaseUnreachable.setHeaderText("Error:");
+			    	databaseUnreachable.setContentText("Error accessing database, please contact IT support at LukiSoft.");
+			    	databaseUnreachable.showAndWait();
+					e.printStackTrace();
+				}
+				
+				
+			});
+			
+		    
+		    
 	    //LOGOUT BUTTON ACTIONS
 	    logOutButton.setOnAction(event -> {
 			System.out.println("User Logged Out.");

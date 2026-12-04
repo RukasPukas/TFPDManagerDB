@@ -12,5 +12,9 @@
     <fullyQualifiedTypeName name="events.EventHub"/>
     <fullyQualifiedTypeName name="javafx.scene.paint.Color"/>
     <fullyQualifiedTypeName name="universal.PopulateLists"/>
+    <fullyQualifiedTypeName name="configureLists.ConfigureListsHub"/>
+    <fullyQualifiedTypeName name="universal.DisableProgram"/>
+    <fullyQualifiedTypeName name="javax.swing.GroupLayout.Alignment"/>
+    <fullyQualifiedTypeName name="javafx.geometry.Pos"/>
     <fullyQualifiedTypeName name="universal.Styling"/>
 </qualifiedTypeNameHistroy>
