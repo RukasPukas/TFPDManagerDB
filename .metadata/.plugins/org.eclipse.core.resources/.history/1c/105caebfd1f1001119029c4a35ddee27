@@ -1,0 +1,9 @@
+package universal;
+
+public class ChangeRecorderService 
+{
+	public static void logChange(String userMakingChnge, String description)
+	{
+		
+	}
+}

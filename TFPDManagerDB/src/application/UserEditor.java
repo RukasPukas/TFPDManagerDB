@@ -29,6 +29,7 @@ import javafx.scene.paint.Stop;
 import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
 import javafx.scene.text.Text;
+import universal.ChangeRecorderService;
 
 public class UserEditor 
 {
@@ -184,6 +185,8 @@ public class UserEditor
 						successfulUpdateAlert.setHeaderText("Account Successfully Updated");
 						successfulUpdateAlert.setContentText("Your account has been successfully updated,\nA program restart is now required.");
 						successfulUpdateAlert.showAndWait();
+						String changeDescription = new String(enteredUsername + " has updated their account information.");
+						ChangeRecorderService.logChange(enteredUsername, changeDescription);
 						Platform.exit();
 						
 					}
@@ -193,6 +196,10 @@ public class UserEditor
 						successfulUpdateAlert.setTitle("Successfully updated account: " + updatedUsername);
 						successfulUpdateAlert.setHeaderText("Account Successfully Updated");
 						successfulUpdateAlert.setContentText("The account changes have been made successfully.");
+						String changeDescription = new String(enteredUsername + " has updated the account: \n" + userToEdit + "\nFirst Name:" + updatedFName + "\nLastName: "
+								+ updatedLName +"\nUpdated User Name: " + updatedUsername + "\nUpdated Email: " + updatedEmail + "\nNew Security Level: " + updatedSecurityLevel
+								+"\nNew Activity Status: " + updatedActivityStatus);
+						ChangeRecorderService.logChange(enteredUsername, changeDescription);
 						successfulUpdateAlert.showAndWait();
 						UserOptionsHub.showUserOptionsWindow( enteredUsername, userSecurityLevel,  mainArea,  navBar,  root,  scene);
 						

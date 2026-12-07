@@ -26,6 +26,7 @@ import javafx.scene.paint.Stop;
 import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
 import javafx.scene.text.Text;
+import universal.ChangeRecorderService;
 
 public class CreateNewUser 
 {
@@ -150,8 +151,10 @@ public class CreateNewUser
 				    
 				    try 
 				    {
+				    	String changeDescription = new String(enteredUsername + " created account:" + newUsername);
 				    	boolean sendEmail = welecomeCheckBox.isSelected();
 						CreateNewUserService.createNewUserAuthenticator(newFirstName, newLastName, newUsername, newEmail, newMaiden, newSecurityLevel, sendEmail);
+						ChangeRecorderService.logChange(enteredUsername, changeDescription);
 						UserOptionsHub.showUserOptionsWindow(enteredUsername, userSecurityLevel, mainArea, navBar, root, scene);
 						
 					} 

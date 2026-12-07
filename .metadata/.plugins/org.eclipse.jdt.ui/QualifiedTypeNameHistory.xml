@@ -18,4 +18,5 @@
     <fullyQualifiedTypeName name="javafx.geometry.Pos"/>
     <fullyQualifiedTypeName name="universal.Styling"/>
     <fullyQualifiedTypeName name="universal.AddListItemService"/>
+    <fullyQualifiedTypeName name="universal.ChangeRecorderService"/>
 </qualifiedTypeNameHistroy>

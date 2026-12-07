@@ -20,8 +20,7 @@ import javafx.scene.paint.Stop;
 import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
 import javafx.scene.text.Text;
-
-
+import universal.ChangeRecorderService;
 import javafx.geometry.Insets;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
@@ -96,6 +95,8 @@ public class BulletinHub
 				try 
 				{
 					PostToBulletinService.updateBulletinDB(enteredUsername, newBulletinText, dateEntered);
+					String changeDescription = new String(enteredUsername + " has made a post to the bulletin board");
+					ChangeRecorderService.logChange(enteredUsername, changeDescription);
 				}
 			    catch (SQLException e) {
 					System.out.println("Error calling PostToBulletinService");
