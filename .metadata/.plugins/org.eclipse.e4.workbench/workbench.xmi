@@ -180,62 +180,67 @@
       <tags>View</tags>
       <tags>categoryTag:Help</tags>
     </sharedElements>
-    <sharedElements xsi:type="advanced:Area" xmi:id="_9lHSwJQuEfGKooiV4aGiQQ" elementId="org.eclipse.ui.editorss" selectedElement="_usTkMO9vEfGQT_ZkhvzFNg">
-      <children xsi:type="basic:PartSashContainer" xmi:id="_usTkMO9vEfGQT_ZkhvzFNg" selectedElement="_usTkMe9vEfGQT_ZkhvzFNg">
-        <children xsi:type="basic:PartStack" xmi:id="_9lj-yJQuEfGKooiV4aGiQQ" elementId="org.eclipse.e4.primaryDataStack" toBeRendered="false" containerData="7621">
-          <tags>org.eclipse.e4.secondaryDataStack</tags>
-          <tags>Oomph</tags>
-          <tags>Java</tags>
-          <tags>EditorStack</tags>
-          <tags>org.eclipse.e4.primaryDataStack</tags>
-          <children xsi:type="advanced:Placeholder" xmi:id="_9lj-yZQuEfGKooiV4aGiQQ" elementId="org.eclipse.ui.views.ProblemView" toBeRendered="false" ref="_9lXKYpQuEfGKooiV4aGiQQ" closeable="true">
-            <tags>View</tags>
-            <tags>categoryTag:General</tags>
+    <sharedElements xsi:type="advanced:Area" xmi:id="_9lHSwJQuEfGKooiV4aGiQQ" elementId="org.eclipse.ui.editorss" selectedElement="_fmXp8PTMEfGH8cNTUdITzQ">
+      <children xsi:type="basic:PartSashContainer" xmi:id="_fmXp8PTMEfGH8cNTUdITzQ" selectedElement="_usTkMO9vEfGQT_ZkhvzFNg" horizontal="true">
+        <children xsi:type="basic:PartSashContainer" xmi:id="_usTkMO9vEfGQT_ZkhvzFNg" containerData="5000" selectedElement="_usTkMe9vEfGQT_ZkhvzFNg">
+          <children xsi:type="basic:PartStack" xmi:id="_9lj-yJQuEfGKooiV4aGiQQ" elementId="org.eclipse.e4.primaryDataStack" toBeRendered="false" containerData="7621">
+            <tags>org.eclipse.e4.secondaryDataStack</tags>
+            <tags>Oomph</tags>
+            <tags>Java</tags>
+            <tags>EditorStack</tags>
+            <tags>org.eclipse.e4.primaryDataStack</tags>
+            <children xsi:type="advanced:Placeholder" xmi:id="_9lj-yZQuEfGKooiV4aGiQQ" elementId="org.eclipse.ui.views.ProblemView" toBeRendered="false" ref="_9lXKYpQuEfGKooiV4aGiQQ" closeable="true">
+              <tags>View</tags>
+              <tags>categoryTag:General</tags>
+            </children>
+            <children xsi:type="advanced:Placeholder" xmi:id="_9lj-ypQuEfGKooiV4aGiQQ" elementId="org.eclipse.jdt.ui.JavadocView" toBeRendered="false" ref="_9lXKY5QuEfGKooiV4aGiQQ" closeable="true">
+              <tags>View</tags>
+              <tags>categoryTag:Java</tags>
+            </children>
+            <children xsi:type="advanced:Placeholder" xmi:id="_9lj-y5QuEfGKooiV4aGiQQ" elementId="org.eclipse.jdt.ui.SourceView" toBeRendered="false" ref="_9lYYgJQuEfGKooiV4aGiQQ" closeable="true">
+              <tags>View</tags>
+              <tags>categoryTag:Java</tags>
+            </children>
+            <children xsi:type="advanced:Placeholder" xmi:id="_9lj-zJQuEfGKooiV4aGiQQ" elementId="org.eclipse.search.ui.views.SearchView" toBeRendered="false" ref="_9lYYgZQuEfGKooiV4aGiQQ" closeable="true">
+              <tags>View</tags>
+              <tags>categoryTag:General</tags>
+            </children>
+            <children xsi:type="advanced:Placeholder" xmi:id="_9lj-zpQuEfGKooiV4aGiQQ" elementId="org.eclipse.ui.views.BookmarkView" toBeRendered="false" ref="_9lYYg5QuEfGKooiV4aGiQQ" closeable="true">
+              <tags>View</tags>
+              <tags>categoryTag:General</tags>
+            </children>
+            <children xsi:type="advanced:Placeholder" xmi:id="_9lj-z5QuEfGKooiV4aGiQQ" elementId="org.eclipse.ui.views.ProgressView" toBeRendered="false" ref="_9lYYhJQuEfGKooiV4aGiQQ" closeable="true">
+              <tags>View</tags>
+              <tags>categoryTag:General</tags>
+            </children>
+            <children xsi:type="advanced:Placeholder" xmi:id="_9lj-0JQuEfGKooiV4aGiQQ" elementId="org.eclipse.terminal.view.ui.TerminalsView" toBeRendered="false" ref="_9lftQZQuEfGKooiV4aGiQQ" closeable="true">
+              <tags>View</tags>
+              <tags>categoryTag:Terminal</tags>
+            </children>
+            <children xsi:type="advanced:Placeholder" xmi:id="_zuwDMJ8GEfGylulHO3AtdQ" elementId="org.eclipse.eclemma.ui.CoverageView" toBeRendered="false" ref="_zuvcIJ8GEfGylulHO3AtdQ" closeable="true">
+              <tags>View</tags>
+              <tags>categoryTag:Java</tags>
+            </children>
           </children>
-          <children xsi:type="advanced:Placeholder" xmi:id="_9lj-ypQuEfGKooiV4aGiQQ" elementId="org.eclipse.jdt.ui.JavadocView" toBeRendered="false" ref="_9lXKY5QuEfGKooiV4aGiQQ" closeable="true">
-            <tags>View</tags>
-            <tags>categoryTag:Java</tags>
-          </children>
-          <children xsi:type="advanced:Placeholder" xmi:id="_9lj-y5QuEfGKooiV4aGiQQ" elementId="org.eclipse.jdt.ui.SourceView" toBeRendered="false" ref="_9lYYgJQuEfGKooiV4aGiQQ" closeable="true">
-            <tags>View</tags>
-            <tags>categoryTag:Java</tags>
-          </children>
-          <children xsi:type="advanced:Placeholder" xmi:id="_9lj-zJQuEfGKooiV4aGiQQ" elementId="org.eclipse.search.ui.views.SearchView" toBeRendered="false" ref="_9lYYgZQuEfGKooiV4aGiQQ" closeable="true">
-            <tags>View</tags>
-            <tags>categoryTag:General</tags>
-          </children>
-          <children xsi:type="advanced:Placeholder" xmi:id="_9lj-zpQuEfGKooiV4aGiQQ" elementId="org.eclipse.ui.views.BookmarkView" toBeRendered="false" ref="_9lYYg5QuEfGKooiV4aGiQQ" closeable="true">
-            <tags>View</tags>
-            <tags>categoryTag:General</tags>
-          </children>
-          <children xsi:type="advanced:Placeholder" xmi:id="_9lj-z5QuEfGKooiV4aGiQQ" elementId="org.eclipse.ui.views.ProgressView" toBeRendered="false" ref="_9lYYhJQuEfGKooiV4aGiQQ" closeable="true">
-            <tags>View</tags>
-            <tags>categoryTag:General</tags>
-          </children>
-          <children xsi:type="advanced:Placeholder" xmi:id="_9lj-0JQuEfGKooiV4aGiQQ" elementId="org.eclipse.terminal.view.ui.TerminalsView" toBeRendered="false" ref="_9lftQZQuEfGKooiV4aGiQQ" closeable="true">
-            <tags>View</tags>
-            <tags>categoryTag:Terminal</tags>
-          </children>
-          <children xsi:type="advanced:Placeholder" xmi:id="_zuwDMJ8GEfGylulHO3AtdQ" elementId="org.eclipse.eclemma.ui.CoverageView" toBeRendered="false" ref="_zuvcIJ8GEfGylulHO3AtdQ" closeable="true">
-            <tags>View</tags>
-            <tags>categoryTag:Java</tags>
+          <children xsi:type="basic:PartStack" xmi:id="_usTkMe9vEfGQT_ZkhvzFNg" elementId="PartStack@788f29cd" containerData="2379" selectedElement="_Fs4l4PQ8EfGyavchImWGTA">
+            <tags>EditorStack</tags>
+            <tags>active</tags>
+            <children xsi:type="advanced:Placeholder" xmi:id="_9lj-zZQuEfGKooiV4aGiQQ" elementId="org.eclipse.ui.console.ConsoleView" toBeRendered="false" ref="_9lYYgpQuEfGKooiV4aGiQQ" closeable="true">
+              <tags>View</tags>
+              <tags>categoryTag:General</tags>
+            </children>
+            <children xsi:type="basic:Part" xmi:id="_Fs4l4PQ8EfGyavchImWGTA" elementId="org.eclipse.e4.ui.compatibility.editor" contributionURI="bundleclass://org.eclipse.ui.workbench/org.eclipse.ui.internal.e4.compatibility.CompatibilityEditor" label="EMSEvent.java" iconURI="platform:/plugin/org.eclipse.jdt.ui/icons/full/obj16/jcu_obj.svg" closeable="true">
+              <persistedState key="memento" value="&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?>&#xD;&#xA;&lt;editor id=&quot;org.eclipse.jdt.ui.CompilationUnitEditor&quot; name=&quot;EMSEvent.java&quot; partName=&quot;EMSEvent.java&quot; title=&quot;EMSEvent.java&quot; tooltip=&quot;TFPDManagerDB/src/events/EMSEvent.java&quot;>&#xD;&#xA;&lt;input factoryID=&quot;org.eclipse.ui.part.FileEditorInputFactory&quot; path=&quot;/TFPDManagerDB/src/events/EMSEvent.java&quot;/>&#xD;&#xA;&lt;editorState selectionHorizontalPixel=&quot;0&quot; selectionLength=&quot;321&quot; selectionOffset=&quot;26006&quot; selectionTopPixel=&quot;8476&quot;/>&#xD;&#xA;&lt;/editor>"/>
+              <tags>Editor</tags>
+              <tags>removeOnHide</tags>
+              <tags>org.eclipse.jdt.ui.CompilationUnitEditor</tags>
+              <tags>active</tags>
+              <tags>activeOnClose</tags>
+            </children>
           </children>
         </children>
-        <children xsi:type="basic:PartStack" xmi:id="_usTkMe9vEfGQT_ZkhvzFNg" elementId="PartStack@788f29cd" containerData="2379" selectedElement="_Fs4l4PQ8EfGyavchImWGTA">
+        <children xsi:type="basic:PartStack" xmi:id="_fmXp8fTMEfGH8cNTUdITzQ" elementId="PartStack@e25f2fc" containerData="5000" selectedElement="_oRrWAPREEfGyavchImWGTA">
           <tags>EditorStack</tags>
-          <tags>active</tags>
-          <children xsi:type="advanced:Placeholder" xmi:id="_9lj-zZQuEfGKooiV4aGiQQ" elementId="org.eclipse.ui.console.ConsoleView" toBeRendered="false" ref="_9lYYgpQuEfGKooiV4aGiQQ" closeable="true">
-            <tags>View</tags>
-            <tags>categoryTag:General</tags>
-          </children>
-          <children xsi:type="basic:Part" xmi:id="_Fs4l4PQ8EfGyavchImWGTA" elementId="org.eclipse.e4.ui.compatibility.editor" contributionURI="bundleclass://org.eclipse.ui.workbench/org.eclipse.ui.internal.e4.compatibility.CompatibilityEditor" label="EMSEvent.java" iconURI="platform:/plugin/org.eclipse.jdt.ui/icons/full/obj16/jcu_obj.svg" closeable="true">
-            <persistedState key="memento" value="&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?>&#xD;&#xA;&lt;editor id=&quot;org.eclipse.jdt.ui.CompilationUnitEditor&quot; name=&quot;EMSEvent.java&quot; partName=&quot;EMSEvent.java&quot; title=&quot;EMSEvent.java&quot; tooltip=&quot;TFPDManagerDB/src/events/EMSEvent.java&quot;>&#xD;&#xA;&lt;input factoryID=&quot;org.eclipse.ui.part.FileEditorInputFactory&quot; path=&quot;/TFPDManagerDB/src/events/EMSEvent.java&quot;/>&#xD;&#xA;&lt;editorState selectionHorizontalPixel=&quot;0&quot; selectionLength=&quot;914&quot; selectionOffset=&quot;24788&quot; selectionTopPixel=&quot;8265&quot;/>&#xD;&#xA;&lt;/editor>"/>
-            <tags>Editor</tags>
-            <tags>removeOnHide</tags>
-            <tags>org.eclipse.jdt.ui.CompilationUnitEditor</tags>
-            <tags>active</tags>
-            <tags>activeOnClose</tags>
-          </children>
           <children xsi:type="basic:Part" xmi:id="_oRrWAPREEfGyavchImWGTA" elementId="org.eclipse.e4.ui.compatibility.editor" contributionURI="bundleclass://org.eclipse.ui.workbench/org.eclipse.ui.internal.e4.compatibility.CompatibilityEditor" label="EMSCall.java" iconURI="platform:/plugin/org.eclipse.jdt.ui/icons/full/obj16/jcu_obj.svg" closeable="true">
             <persistedState key="memento" value="&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?>&#xD;&#xA;&lt;editor id=&quot;org.eclipse.jdt.ui.CompilationUnitEditor&quot; name=&quot;EMSCall.java&quot; partName=&quot;EMSCall.java&quot; title=&quot;EMSCall.java&quot; tooltip=&quot;TFPDManagerDB/src/events/EMSCall.java&quot;>&#xD;&#xA;&lt;input factoryID=&quot;org.eclipse.ui.part.FileEditorInputFactory&quot; path=&quot;/TFPDManagerDB/src/events/EMSCall.java&quot;/>&#xD;&#xA;&lt;editorState selectionHorizontalPixel=&quot;0&quot; selectionLength=&quot;0&quot; selectionOffset=&quot;1882&quot; selectionTopPixel=&quot;0&quot;/>&#xD;&#xA;&lt;/editor>"/>
             <tags>Editor</tags>
@@ -426,7 +431,7 @@
       </children>
       <children xsi:type="menu:ToolBar" xmi:id="_9X2S0JQuEfGKooiV4aGiQQ" elementId="org.eclipse.ui.workbench.file">
         <tags>Draggable</tags>
-        <children xsi:type="menu:HandledToolItem" xmi:id="_2IYGcPRMEfGSMc-LOrGOxQ" elementId="print" visible="false" iconURI="platform:/plugin/org.eclipse.ui/icons/full/etool16/print_edit.svg" tooltip="Print" command="_80wM8ZQuEfGKooiV4aGiQQ"/>
+        <children xsi:type="menu:HandledToolItem" xmi:id="_bMIIsPTLEfGH8cNTUdITzQ" elementId="print" visible="false" iconURI="platform:/plugin/org.eclipse.ui/icons/full/etool16/print_edit.svg" tooltip="Print" command="_80wM8ZQuEfGKooiV4aGiQQ"/>
       </children>
       <children xsi:type="menu:ToolBar" xmi:id="_9X2S0ZQuEfGKooiV4aGiQQ" elementId="group.edit" toBeRendered="false">
         <tags>toolbarSeparator</tags>
@@ -434,8 +439,8 @@
       </children>
       <children xsi:type="menu:ToolBar" xmi:id="_9X2S05QuEfGKooiV4aGiQQ" elementId="org.eclipse.ui.workbench.edit">
         <tags>Draggable</tags>
-        <children xsi:type="menu:HandledToolItem" xmi:id="_2IaisPRMEfGSMc-LOrGOxQ" elementId="undo" iconURI="platform:/plugin/org.eclipse.ui/icons/full/etool16/undo_edit.svg" tooltip="Undo" enabled="false" command="_80qtbJQuEfGKooiV4aGiQQ"/>
-        <children xsi:type="menu:HandledToolItem" xmi:id="_2IaisfRMEfGSMc-LOrGOxQ" elementId="redo" iconURI="platform:/plugin/org.eclipse.ui/icons/full/etool16/redo_edit.svg" tooltip="Redo" enabled="false" command="_80r7uJQuEfGKooiV4aGiQQ"/>
+        <children xsi:type="menu:HandledToolItem" xmi:id="_bMJW0PTLEfGH8cNTUdITzQ" elementId="undo" iconURI="platform:/plugin/org.eclipse.ui/icons/full/etool16/undo_edit.svg" tooltip="Undo" command="_80qtbJQuEfGKooiV4aGiQQ"/>
+        <children xsi:type="menu:HandledToolItem" xmi:id="_bMJW0fTLEfGH8cNTUdITzQ" elementId="redo" iconURI="platform:/plugin/org.eclipse.ui/icons/full/etool16/redo_edit.svg" tooltip="Redo" enabled="false" command="_80r7uJQuEfGKooiV4aGiQQ"/>
       </children>
       <children xsi:type="menu:ToolBar" xmi:id="_9X2S1JQuEfGKooiV4aGiQQ" elementId="additions" toBeRendered="false">
         <tags>toolbarSeparator</tags>
@@ -459,7 +464,7 @@
       </children>
       <children xsi:type="menu:ToolBar" xmi:id="_9X2S2JQuEfGKooiV4aGiQQ" elementId="org.eclipse.ui.workbench.navigate">
         <tags>Draggable</tags>
-        <children xsi:type="menu:HandledToolItem" xmi:id="_2Iait_RMEfGSMc-LOrGOxQ" elementId="org.eclipse.ui.window.pinEditor" iconURI="platform:/plugin/org.eclipse.ui/icons/full/etool16/pin_editor.svg" tooltip="Pin Editor" type="Check" command="_80r8m5QuEfGKooiV4aGiQQ"/>
+        <children xsi:type="menu:HandledToolItem" xmi:id="_bMJ94_TLEfGH8cNTUdITzQ" elementId="org.eclipse.ui.window.pinEditor" iconURI="platform:/plugin/org.eclipse.ui/icons/full/etool16/pin_editor.svg" tooltip="Pin Editor" type="Check" command="_80r8m5QuEfGKooiV4aGiQQ"/>
       </children>
       <children xsi:type="menu:ToolBar" xmi:id="_9X2S2ZQuEfGKooiV4aGiQQ" elementId="group.editor" toBeRendered="false">
         <tags>toolbarSeparator</tags>
@@ -2911,7 +2916,7 @@
   <addons xmi:id="_8zNUx5QuEfGKooiV4aGiQQ" elementId="MinMax Addon" contributorURI="platform:/plugin/org.eclipse.platform" contributionURI="bundleclass://org.eclipse.e4.ui.workbench.addons.swt/org.eclipse.e4.ui.workbench.addons.minmax.MinMaxAddon"/>
   <addons xmi:id="_8zNUyJQuEfGKooiV4aGiQQ" elementId="org.eclipse.ui.workbench.addon.0" contributorURI="platform:/plugin/org.eclipse.platform" contributionURI="bundleclass://org.eclipse.e4.ui.workbench/org.eclipse.e4.ui.internal.workbench.addons.HandlerProcessingAddon"/>
   <addons xmi:id="_8zmWQJQuEfGKooiV4aGiQQ" elementId="SplitterAddon" contributionURI="bundleclass://org.eclipse.e4.ui.workbench.addons.swt/org.eclipse.e4.ui.workbench.addons.splitteraddon.SplitterAddon"/>
-  <addons xmi:id="_1oK8YfRMEfGSMc-LOrGOxQ" elementId="org.eclipse.ui.ide.addon.0" contributionURI="bundleclass://org.eclipse.ui.ide/org.eclipse.ui.internal.ide.addons.SaveAllDirtyPartsAddon"/>
+  <addons xmi:id="_IYS0IKimEeS11vbz3f9ezw" elementId="org.eclipse.ui.ide.addon.0" contributorURI="platform:/plugin/org.eclipse.ui.ide" contributionURI="bundleclass://org.eclipse.ui.ide/org.eclipse.ui.internal.ide.addons.SaveAllDirtyPartsAddon"/>
   <addons xmi:id="_dz0JgGOlEeSMMaPQU2nlzw" elementId="org.eclipse.ui.ide.application.addon.0" contributorURI="platform:/plugin/org.eclipse.ui.ide.application" contributionURI="bundleclass://org.eclipse.ui.ide.application/org.eclipse.ui.internal.ide.application.addons.ModelCleanupAddon"/>
   <categories xmi:id="_80g8QJQuEfGKooiV4aGiQQ" elementId="org.eclipse.team.ui.category.team" name="Version control (Team)" description="Actions that apply when working with a version control system"/>
   <categories xmi:id="_80g8QZQuEfGKooiV4aGiQQ" elementId="org.eclipse.ui.category.views" name="Views" description="Commands for opening views"/>

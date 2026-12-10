@@ -351,7 +351,7 @@ public class EMSEvent
 	        allEMSMAList.getSelectionModel().setSelectionMode(SelectionMode.MULTIPLE);
 	        allEMSMAList.setStyle(
 	                "-fx-selection-bar: #39414d;" +
-	                "-fx-selection-bar-non-focused: #d4000e;" +
+	                "-fx-selection-bar-non-focused: #4b64bd;" +
 	                "-fx-selection-bar-text: white;"
 	        );
 	        GridPane.setMargin(allEMSMAList, new Insets(75, 30, 0, 25));
@@ -507,6 +507,7 @@ public class EMSEvent
 		        new Alert(Alert.AlertType.ERROR, "Select an event date.").showAndWait();
 		        return;
 		    }
+		    String eventDate = eventDatePicker.toString(); 
 		  //End date picker authentication-------------------------------------------------------------
 		    //CallTime authentication------------------------------------------------------------------
 		    String timeText = hourTF.getText().trim();
@@ -580,12 +581,15 @@ public class EMSEvent
 	    	//End Mutual Aid Authentication Section --------------------------------------------------
 	    	//PD Authentication Section --------------------------------------------------------------
 		    	String pdRequestR;
+		    	String pdRequested;
 		    	if(!pdCB.isSelected())
 		    	{
+		    		pdRequested ="No";
 		    		pdRequestR = "None";
 		    	}
 		    	else
 		    	{
+		    		pdRequested ="Yes";
 		    		pdRequestR = pdComboBox.getSelectionModel().getSelectedItem();
 		    		if(pdRequestR == null)
 		    		{
@@ -621,6 +625,17 @@ public class EMSEvent
 		    	}
 		    
 		    //End Disposition/Destination Authentication Section -------------------------------------
+		    	
+	    	//START GATHERING INFORMATION--------------------------------------------------------------------------------------------------
+		    	
+		    	
+		    	EMSCall call = new EMSCall(eventDate, runYearText, runNumberText, callTime, selectedApparatusToReturn,selectedCallLead,
+		    			additionalPersonnelToReturn, mutualAidComboBoxSelection, mutualAidDepartmentToReturn, pdRequested, pdRequestR,
+		    			dispositionSelection, destinationSelection);
+		    		
+		    	
+	    	//START GATHERING INFORMATION--------------------------------------------------------------------------------------------------
+		    	
 		});
 		
 //--------------------------------------------------------------------------------SUBMISSION SECTION---------------------------------------------------------------------------	
