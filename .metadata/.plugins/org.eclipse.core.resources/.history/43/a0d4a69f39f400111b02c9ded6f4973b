@@ -1,0 +1,19 @@
+package events;
+
+public class EMSCall(
+{
+	  String runNumberYearR,
+	  String runNumberR,
+	  int callTimeR,
+	  String apparatusR,
+	  String callLeadR,
+	  String mutalAidGivenReceivedR,
+	  String mutualAidSourceR,
+	  String pdRequestR,
+	  String pdRequestSourceR,
+	  String dispositionR,
+	  String destinationR
+	)
+	
+	
+}

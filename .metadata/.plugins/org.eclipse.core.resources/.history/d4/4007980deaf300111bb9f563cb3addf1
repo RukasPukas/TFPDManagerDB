@@ -1,0 +1,30 @@
+package events;
+
+
+public  class EventInformationSuper 
+{
+	 	private int eventId;
+	    private String eventType;
+	    private String eventDate;
+
+	    public void Event(int eventId, String eventType)
+	    {
+	        this.eventId = eventId;
+
+	        this.eventType = eventType;
+	    }
+
+	    public int getEventId()
+	    {
+	        return eventId;
+	    }
+
+	    public String getEventDate()
+	    {
+	    	return eventDate;
+	    }
+	    public String getEventType()
+	    {
+	        return eventType;
+	    }
+}

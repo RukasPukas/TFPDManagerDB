@@ -1,0 +1,9 @@
+package events;
+
+public class EMSCall extends EventInformationSuper
+{
+	private final String runNumberYear;
+	private final String runNumber;
+	private final int callTime;
+	
+}

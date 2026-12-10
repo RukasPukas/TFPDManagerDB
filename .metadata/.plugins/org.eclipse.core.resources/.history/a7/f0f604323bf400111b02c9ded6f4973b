@@ -1,0 +1,46 @@
+package events;
+
+public class EMSCall extends EventInformationSuper {
+    private final String runNumberYearR;
+    private final String runNumberR;
+    private final int callTimeR;
+    private final String apparatusR;
+    private final String callLeadR;
+    private final String mutualAidGivenReceivedR;
+    private final String mutualAidSourceR;
+    private final String pdRequestR;
+    private final String pdRequestSourceR;
+    private final String dispositionR;
+    private final String destinationR;
+
+    public EMSCall(String eventDate, String runNumberYearR, String runNumberR,
+                   int callTimeR, String apparatusR, String callLeadR,
+                   String mutualAidGivenReceivedR, String mutualAidSourceR,
+                   String pdRequestR, String pdRequestSourceR,
+                   String dispositionR, String destinationR) {
+        super("EMS", eventDate);
+        this.runNumberYearR = runNumberYearR;
+        this.runNumberR = runNumberR;
+        this.callTimeR = callTimeR;
+        this.apparatusR = apparatusR;
+        this.callLeadR = callLeadR;
+        this.mutualAidGivenReceivedR = mutualAidGivenReceivedR;
+        this.mutualAidSourceR = mutualAidSourceR;
+        this.pdRequestR = pdRequestR;
+        this.pdRequestSourceR = pdRequestSourceR;
+        this.dispositionR = dispositionR;
+        this.destinationR = destinationR;
+    }
+
+    public String getRunNumberYear() { return runNumberYearR; }
+    public String getRunNumber() { return runNumberR; }
+    public int getCallTime() { return callTimeR; }
+    public String getApparatus() { return apparatusR; }
+    public String getCallLead() { return callLeadR; }
+    public String getMutualAidGivenReceived() { return mutualAidGivenReceivedR; }
+    public String getMutualAidSource() { return mutualAidSourceR; }
+    public String getPdRequest() { return pdRequestR; }
+    public String getPdRequestSource() { return pdRequestSourceR; }
+    public String getDisposition() { return dispositionR; }
+    public String getDestination() { return destinationR; }
+}

@@ -2,6 +2,8 @@ package events;
 
 import java.sql.SQLException;
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
 
 import application.UserOptionsHub;
 import javafx.application.Platform;
@@ -22,6 +24,7 @@ import javafx.scene.text.FontWeight;
 import javafx.scene.text.Text;
 import universal.PopulateLists;
 import universal.Styling;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.CheckBox;
 import javafx.scene.control.ComboBox;
@@ -474,10 +477,154 @@ public class EMSEvent
 		VBox emsSubmitVBox = new VBox();
 		emsSubmitVBox.setAlignment(Pos.CENTER);
 		
-		
+//--------------------------------------------------------------------------------SUBMISSION SECTION---------------------------------------------------------------------------		
 		Button emsSubmitButton = new Button("Submit"); 
 		emsSubmitVBox.setMargin(emsSubmitButton, new Insets(0, 0, 20, 0));
- 		
+		
+		emsSubmitButton.setOnMouseClicked(event ->
+		{
+			
+			//Run Number year authentication-----------------------------------------------------
+			String runYearText = runYearTF.getText().trim();
+			if(!runYearText.matches("[0-9]{4}"))
+			{
+				 new Alert(Alert.AlertType.ERROR,"Enter a four-digit year, like 2025.").showAndWait();
+		        return;
+			}
+			//end Run Number year authentication-------------------------------------------------
+			//Run Number authentication ---------------------------------------------------------
+			String runNumberText = runNumberTF.getText().trim();
+			if(!runNumberText.matches("[0-9]{4}"))
+			{
+				 new Alert(Alert.AlertType.ERROR,"Enter a four-digit run number, like 1510.").showAndWait();
+		        return;
+			}
+			//End Run Number authentication
+			
+			//date picker authentication---------------------------------------------------------
+		    if (eventDatePicker.getValue() == null)
+		    {
+		        new Alert(Alert.AlertType.ERROR, "Select an event date.").showAndWait();
+		        return;
+		    }
+		  //End date picker authentication-------------------------------------------------------------
+		    //CallTime authentication------------------------------------------------------------------
+		    String timeText = hourTF.getText().trim();
+
+		    if (!timeText.matches("[0-9]{4}")) 
+		    {
+		        new Alert(Alert.AlertType.ERROR,"Enter a four-digit time, like 0835.").showAndWait();
+		        return;
+		    }
+		    int callTime = Integer.parseInt(timeText);
+
+		    if (callTime / 100 > 23 || callTime % 100 > 59) 
+		    {
+		        new Alert(Alert.AlertType.ERROR, "Enter a valid 24-hour time, like 0835 or 2359.").showAndWait();
+		        return;
+		    }
+		    //end call time authentication ----------------------------------------------------------
+		    //Utilized Apparatus Authentication -----------------------------------------------------
+		    List<String> selectedApparatus = new ArrayList<>(allApparatiList.getSelectionModel().getSelectedItems());
+		    	if (selectedApparatus.isEmpty())
+		    	{
+		    	    new Alert(Alert.AlertType.ERROR, "Select at least one apparatus.").showAndWait();
+		    	    return;
+		    	}
+		    	String selectedApparatusToReturn = String.join(", ", selectedApparatus);
+		    //End Utilized Apparatus Authentication--------------------------------------------------
+		    //Call lead selection Authentication-----------------------------------------------------
+		    	String selectedCallLead = userComboBox.getSelectionModel().getSelectedItem();
+		    	if(selectedCallLead == null || selectedCallLead.isEmpty())
+		    	{
+		    	    new Alert(Alert.AlertType.ERROR, "Select at least one call lead.").showAndWait();
+		    	    return;
+		    	}
+		    //End Call lead Authentication-----------------------------------------------------------
+		    //Additional Crew Authentication---------------------------------------------------------
+		    	String additionalPersonnelToReturn;
+		    	List<String> selectedAdditionalPersonnel = new ArrayList<>(allPersonellList.getSelectionModel().getSelectedItems());
+		    	if (selectedAdditionalPersonnel.isEmpty())
+		    	{
+		    		additionalPersonnelToReturn = "None";
+		    	}
+		    	else
+		    	{
+		    		 additionalPersonnelToReturn = String.join(", ", selectedAdditionalPersonnel);
+		    	}
+	    	//End additional Crew Authentication-----------------------------------------------------
+		    //Mutual Aid Authentication Section -----------------------------------------------------
+		    	String mutualAidComboBoxSelection = MACBox.getSelectionModel().getSelectedItem();
+		    	if (mutualAidComboBoxSelection == null)
+		    	{
+		    	    new Alert(Alert.AlertType.ERROR, "Select a mutual aid option.").showAndWait();
+		    	    return;
+		    	}
+		    	String mutualAidDepartmentToReturn;
+		    	if ("None".equals(mutualAidComboBoxSelection)) 
+		    	{
+		    	    mutualAidDepartmentToReturn = "None";
+		    	} 
+		    	else
+		    	{
+		    	    List<String> mutualAidDepartmentsSelected = allEMSMAList.getSelectionModel().getSelectedItems();
+		    	    if (mutualAidDepartmentsSelected.isEmpty()) 
+		    	    {
+		    	        new Alert(Alert.AlertType.ERROR,"Select at least one mutual aid department if mutual aid was given or received.").showAndWait();
+		    	        return;
+		    	    }
+
+		    	    mutualAidDepartmentToReturn = String.join(", ", mutualAidDepartmentsSelected);
+		    	}
+		    	
+	    	//End Mutual Aid Authentication Section --------------------------------------------------
+	    	//PD Authentication Section --------------------------------------------------------------
+		    	String pdRequestR;
+		    	if(!pdCB.isSelected())
+		    	{
+		    		pdRequestR = "None";
+		    	}
+		    	else
+		    	{
+		    		pdRequestR = pdComboBox.getSelectionModel().getSelectedItem();
+		    		if(pdRequestR == null)
+		    		{
+		    	        new Alert(Alert.AlertType.ERROR,"Select at least one police department.").showAndWait();
+		    	        return;
+		    		}
+		    		
+		    	}
+	    	//END PD Authentication Section-----------------------------------------------------------
+	    	//Disposition/Destination Authentication Section------------------------------------------
+		    	String dispositionSelection = dispositionComboBox.getSelectionModel().getSelectedItem();
+		    	String destinationSelection;
+		    	if(dispositionSelection == null)
+		    	{
+	    	        new Alert(Alert.AlertType.ERROR,"Select a disposition type.").showAndWait();
+	    	        return;
+		    	}
+		    	else
+		    	{
+		    		if(!dispositionSelection.equals("Treat/Transport"))
+		    		{
+		    			destinationSelection = "None";
+		    		}
+		    		else
+		    		{
+		    			destinationSelection = destinationComboBox.getSelectionModel().getSelectedItem();
+		    			if(destinationSelection == null || destinationSelection.isBlank())
+		    			{
+			    	        new Alert(Alert.AlertType.ERROR,"Select a destination.").showAndWait();
+			    	        return;
+		    			}
+		    		}
+		    	}
+		    
+		    //End Disposition/Destination Authentication Section -------------------------------------
+		});
+		
+//--------------------------------------------------------------------------------SUBMISSION SECTION---------------------------------------------------------------------------	
+//----------------------------------------------------------------------------------------END----------------------------------------------------------------------------------
 		Button goBackButton = new Button("Go Back");
 		emsSubmitVBox.setMargin(goBackButton, new Insets(20, 0, 20, 0));
 

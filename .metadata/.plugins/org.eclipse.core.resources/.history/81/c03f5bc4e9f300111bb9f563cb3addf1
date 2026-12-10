@@ -1,0 +1,32 @@
+package events;
+
+import java.time.LocalDate;
+
+public  class EventInformationSuper 
+{
+	 	private int eventId;
+	    private LocalDate eventDate;
+	    private String eventType;
+
+	    public void Event(int eventId, LocalDate eventDate, String eventType)
+	    {
+	        this.eventId = eventId;
+	        this.eventDate = eventDate;
+	        this.eventType = eventType;
+	    }
+
+	    public int getEventId()
+	    {
+	        return eventId;
+	    }
+
+	    public LocalDate getEventDate()
+	    {
+	        return eventDate;
+	    }
+
+	    public String getEventType()
+	    {
+	        return eventType;
+	    }
+}
