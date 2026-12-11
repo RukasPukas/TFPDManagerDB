@@ -507,7 +507,9 @@ public class EMSEvent
 		        new Alert(Alert.AlertType.ERROR, "Select an event date.").showAndWait();
 		        return;
 		    }
-		    String eventDate = eventDatePicker.toString(); 
+		    LocalDate selectedDate = eventDatePicker.getValue();
+		    String eventDate = selectedDate.toString();
+		   
 		  //End date picker authentication-------------------------------------------------------------
 		    //CallTime authentication------------------------------------------------------------------
 		    String timeText = hourTF.getText().trim();
@@ -628,13 +630,29 @@ public class EMSEvent
 		    	
 	    	//START GATHERING INFORMATION--------------------------------------------------------------------------------------------------
 		    	
+		    	//-----------------------------console display---------------------------------------------------
+		    	System.out.println();
+		    	System.out.println("-------------------------------------EMS Information Report----------------------------------------");
+		    	System.out.println("Event Date: " + eventDate);
+		    	System.out.println("Complete Run Number: " + runYearText + "-" + runNumberText);
+		    	System.out.println("Time Of Call: " + callTime);
+		    	System.out.println("Apparatus Used: " + selectedApparatusToReturn);
+		    	System.out.println("Call Lead: " + selectedCallLead);
+		    	System.out.println("Additoinal Personnel: " + additionalPersonnelToReturn);
+		    	System.out.println("Mutual Aid Used: " + mutualAidComboBoxSelection);
+		    	System.out.println("Mutual Aid Departments Utilized: " + mutualAidDepartmentToReturn);
+		    	System.out.println("PD Requested: " + pdRequested);
+		    	System.out.println("PD Department Making Request: " + pdRequestR);
+		    	System.out.println("Disposition Type: " + dispositionSelection);
+		    	System.out.println("Destination: " + destinationSelection);
+		    	//-----------------------------end console display-----------------------------------------------
 		    	
 		    	EMSCall call = new EMSCall(eventDate, runYearText, runNumberText, callTime, selectedApparatusToReturn,selectedCallLead,
 		    			additionalPersonnelToReturn, mutualAidComboBoxSelection, mutualAidDepartmentToReturn, pdRequested, pdRequestR,
 		    			dispositionSelection, destinationSelection);
 		    		
 		    	
-	    	//START GATHERING INFORMATION--------------------------------------------------------------------------------------------------
+	    	//END START GATHERING INFORMATION--------------------------------------------------------------------------------------------------
 		    	
 		});
 		
