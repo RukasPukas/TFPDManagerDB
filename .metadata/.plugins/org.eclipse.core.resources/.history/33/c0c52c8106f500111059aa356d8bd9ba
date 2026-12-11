@@ -1,0 +1,50 @@
+package events;
+
+
+
+
+
+public class TrainingCall extends EventInformationSuper 
+{
+    private final String runNumberYearR;
+    private final String runNumberR;
+    private final float callTimeR;
+    private final String apparatusR;
+    private final String callLeadR;
+    private final String additionalPersonnelR;
+    private final String mutualAidGivenReceivedR;
+    private final String mutualAidSourceR;
+    private final String pdRequestR;
+    private final String pdRequestSourceR;
+    private final String dispositionR;
+
+    public TrainingCall(
+                   float callTime, String apparatus, String callLead, String additionalPersonnel,
+                   String mutualAidGivenReceived, String mutualAidSource,
+                   String pdRequest, String pdRequestSource,
+                   String disposition) {
+        super("TRAINING", eventDate);
+        this.callTimeR = callTime;
+        this.apparatusR = apparatus;
+        this.callLeadR = callLead;
+        this.additionalPersonnelR = additionalPersonnel;
+        this.mutualAidGivenReceivedR = mutualAidGivenReceived;
+        this.mutualAidSourceR = mutualAidSource;
+        this.pdRequestR = pdRequest;
+        this.pdRequestSourceR = pdRequestSource;
+        this.dispositionR = disposition;
+    }
+
+    public String getRunNumberYear() { return runNumberYearR; }
+    public String getRunNumber() { return runNumberR; }
+    public float getCallTime() { return callTimeR; }
+    public String getApparatus() { return apparatusR; }
+    public String getCallLead() { return callLeadR; }
+    public String getAdditionalPersonnel() {return additionalPersonnelR;}
+    public String getMutualAidGivenReceived() { return mutualAidGivenReceivedR; }
+    public String getMutualAidSource() { return mutualAidSourceR; }
+    public String getPdRequest() { return pdRequestR; }
+    public String getPdRequestSource() { return pdRequestSourceR; }
+    public String getDisposition() { return dispositionR; }
+
+}

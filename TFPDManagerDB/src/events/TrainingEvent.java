@@ -1,6 +1,9 @@
 package events;
 
 import java.sql.SQLException;
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
 
 import application.UserOptionsHub;
 import javafx.collections.FXCollections;
@@ -10,8 +13,10 @@ import javafx.geometry.Pos;
 import javafx.scene.Cursor;
 import javafx.scene.Group;
 import javafx.scene.Scene;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
+import javafx.scene.control.DatePicker;
 import javafx.scene.control.ListCell;
 import javafx.scene.control.ListView;
 import javafx.scene.control.ScrollPane;
@@ -49,6 +54,7 @@ public class TrainingEvent
         Text trainingTypePrompt = new Text("Select Training Type:");
         trainingTypePrompt.setFill(Styling.trainingGradient());
         trainingTypePrompt.setFont(Font.font("Menlo",FontWeight.BOLD,18));
+
 
         
 		ObservableList<String> trainingTypes = PopulateLists.mainTrainingTypes();
@@ -154,6 +160,14 @@ public class TrainingEvent
 		durationComboBox.setStyle("-fx-font-family: 'Menlo';" +"-fx-font-weight: bold;" +"-fx-font-size: 14px;");
 		GridPane.setMargin(durationComboBox, new Insets(100, 0, 0, 50));
 		
+        Text datePickerLabel = new Text("Select Date of Training:");
+        datePickerLabel.setFill(Styling.trainingGradient());
+        datePickerLabel.setFont(Font.font("Menlo",FontWeight.BOLD,18));
+        GridPane.setMargin(datePickerLabel, new Insets(0, 15, 75, 0));
+        
+        DatePicker eventDatePicker = new DatePicker();
+        eventDatePicker.getEditor().setFont(Font.font("Menlo", FontWeight.BOLD, 14));
+		
         
         //column -> Row
         trainingInformationSection.add(trainingLeadPrompt, 0, 0);
@@ -163,6 +177,8 @@ public class TrainingEvent
         trainingInformationSection.add(allPersonellList, 1, 1);
         trainingInformationSection.add(durationPrompt, 2, 1);
         trainingInformationSection.add(durationComboBox, 2, 1);
+        trainingInformationSection.add(datePickerLabel, 0, 3);
+        trainingInformationSection.add(eventDatePicker, 1, 3);
 		
 		
 		//Training Submission area
@@ -171,6 +187,68 @@ public class TrainingEvent
  		
  		Button trainingSubmitButton = new Button("Submit");
  		trainingSubmitBox.setMargin(trainingSubmitButton, new Insets(0, 0, 20, 0));
+ 		trainingSubmitButton.setOnMouseClicked(event -> 
+ 		{
+		//----------------------------------------------------------------------------SUBMISSION SECTION---------------------------------------------------------------------
+			//date picker authentication---------------------------------------------------------
+		    if (eventDatePicker.getValue() == null)
+		    {
+		        new Alert(Alert.AlertType.ERROR, "Select an event date.").showAndWait();
+		        return;
+		    }
+		    LocalDate selectedDate = eventDatePicker.getValue();
+		    String eventDate = selectedDate.toString();
+		   
+		  //End date picker authentication-------------------------------------------------------------
+		  //Training type authentication---------------------------------------------------------------
+	    	String trainingTypeComboBoxSelection = trainingTypeComboBox.getSelectionModel().getSelectedItem();
+	    	if (trainingTypeComboBoxSelection == null)
+	    	{
+	    	    new Alert(Alert.AlertType.ERROR, "Select a training type option.").showAndWait();
+	    	    return;
+	    	}
+		  //End Training type authentication-----------------------------------------------------------
+	      //Training duration authentication-----------------------------------------------------------
+	    	String trainingDurationSelected = durationComboBox.getSelectionModel().getSelectedItem();
+	    	if (trainingDurationSelected == null || trainingDurationSelected.isBlank()) {
+	    	    new Alert(Alert.AlertType.ERROR, "Select a training duration.").showAndWait();
+	    	    return;
+	    	}
+	    	float trainingDuration = Float.parseFloat(trainingDurationSelected.trim());
+	    //End training duration authentication---------------------------------------------------------
+	    	
+	    	// training lead authentication------------------------------------------------------------
+	    	String trainingLead = trainingLeadComboBox.getSelectionModel().getSelectedItem();
+	    	if (trainingLead == null || trainingLead.isBlank()) {
+	    	    new Alert(Alert.AlertType.ERROR, "Select a training lead.").showAndWait();
+	    	    return;
+	    	}
+	    	//end training lead authentication--------------------------------------------------------
+	    	//Additional training members-------------------------------------------------------------
+	    	String additionalPersonnelToReturn;
+	    	List<String> selectedAdditionalPersonnel = new ArrayList<>(allPersonellList.getSelectionModel().getSelectedItems());
+	    	if (selectedAdditionalPersonnel.isEmpty())
+	    	{
+	    	    new Alert(Alert.AlertType.ERROR, "Select other persons involved in the training.").showAndWait();
+	    	    return;
+	    	}
+	    	else
+	    	{
+	    		 additionalPersonnelToReturn = String.join(", ", selectedAdditionalPersonnel);
+	    	}
+	    	//End additional training members authentication------------------------------------------
+	    	
+	    	//-----------------------------------------------------------console display test-------------------------------
+	    	System.out.println();
+	    	System.out.println("----------------------------------Training Printout-------------------");
+	    	System.out.println("Date Of Training: " + eventDate);
+	    	System.out.println("Training Type: " + trainingTypeComboBoxSelection);
+	    	System.out.println("Training duration: " + trainingDuration);
+	    	System.out.println("Training Lead: " + trainingLead);
+	    	System.out.println("Additional Personnel: " + additionalPersonnelToReturn);
+	    	//-----------------------------------------------------------console display test end---------------------------
+		//----------------------------------------------------------------------------SUBMISSION SECTION---------------------------------------------------------------------
+ 		});
  		Button goBackButton = new Button("Go Back");
  		trainingSubmitBox.setMargin(goBackButton, new Insets(20, 0, 20, 0));
  		goBackButton.setOnMouseClicked(event -> 

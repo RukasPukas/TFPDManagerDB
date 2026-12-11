@@ -1,0 +1,31 @@
+package events;
+
+
+
+
+
+public class TrainingCall extends EventInformationSuper 
+{
+    private final float callTimeR;
+    private final String callLeadR;
+    private final String additionalPersonnelR;
+
+
+    public TrainingCall(String eventDate,
+                   float callTime, String callLead, String additionalPersonnel,
+                  
+                   String pdRequest, String pdRequestSource,
+                   String disposition) {
+        super("TRAINING", eventDate);
+        this.callTimeR = callTime;
+        this.callLeadR = callLead;
+        this.additionalPersonnelR = additionalPersonnel;
+
+    }
+
+
+    public float getCallTime() { return callTimeR; }
+    public String getCallLead() { return callLeadR; }
+    public String getAdditionalPersonnel() {return additionalPersonnelR;}
+
+}
