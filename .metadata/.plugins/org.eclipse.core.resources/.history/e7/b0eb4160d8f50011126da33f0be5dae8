@@ -1,0 +1,22 @@
+package events;
+
+
+public class GearWashingCall extends EventInformationSuper 
+{
+	
+
+    private final String gearWashReasonR;
+
+
+    public GearWashingCall(String eventDate, String gearWashReason) 
+    {
+        super("GEARWASH", eventDate);
+        this.gearWashReasonR = gearWashReason;
+
+
+    }
+
+    public String getGearWashReason() {return gearWashReasonR;}
+
+
+}

@@ -1,6 +1,7 @@
 package events;
 
 import java.sql.SQLException;
+import java.time.LocalDate;
 
 import application.UserOptionsHub;
 import javafx.collections.ObservableList;
@@ -9,6 +10,7 @@ import javafx.geometry.Pos;
 import javafx.scene.Cursor;
 import javafx.scene.Group;
 import javafx.scene.Scene;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.CheckBox;
 import javafx.scene.control.ComboBox;
@@ -71,6 +73,37 @@ public class PREvent
  		
  		Button prSubmitButton = new Button("Submit");
  		PRSubmitBox.setMargin(prSubmitButton, new Insets(0, 0, 20, 0));
+ 		prSubmitButton.setOnMouseClicked(event -> 
+ 		{
+		//--------------------------------------------------------------------------------SUBMISSION SECTION---------------------------------------------------------------------------	
+		    if (eventDatePicker.getValue() == null)
+		    {
+		        new Alert(Alert.AlertType.ERROR, "Select an event date.").showAndWait();
+		        return;
+		    }
+		    LocalDate selectedDate = eventDatePicker.getValue();
+		    String eventDate = selectedDate.toString();
+		    
+	    	String eventLocationSelection = PrLocationComboBox.getSelectionModel().getSelectedItem();
+	    	if (eventLocationSelection == null)
+	    	{
+	    	    new Alert(Alert.AlertType.ERROR, "Select a PR Location.").showAndWait();
+	    	    return;
+	    	}
+	    	
+	    	//--------------------------------Console Printout
+	    	System.out.println();
+	    	System.out.println("------------------------------------------PR Event Information----------------------------------------------------");
+	    	System.out.println("Date of PR Event: " + eventDate);
+	    	System.out.println("Event Location: " + eventLocationSelection);
+	    	
+	    	new PRCall(eventDate, eventLocationSelection);
+	    	
+		    
+		    
+		//--------------------------------------------------------------------------------SUBMISSION SECTION---------------------------------------------------------------------------	
+ 		});
+ 		
  		Button goBackButton = new Button("Go Back");
  		PRSubmitBox.setMargin(goBackButton, new Insets(20, 0, 20, 0));
  		goBackButton.setOnMouseClicked(event -> 

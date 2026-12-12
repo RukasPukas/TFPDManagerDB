@@ -13,8 +13,7 @@ public class TrainingCall extends EventInformationSuper
     private final String additionalPersonnelR;
 
 
-    public TrainingCall(String eventDate, String trainingType, float callTime, String callLead, String additionalPersonnel,
-                   String pdRequest, String pdRequestSource, String disposition) 
+    public TrainingCall(String eventDate, String trainingType, float callTime, String callLead, String additionalPersonnel) 
     {
         super("TRAINING", eventDate);
         this.trainingTypeR = trainingType;

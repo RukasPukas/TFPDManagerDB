@@ -247,6 +247,8 @@ public class TrainingEvent
 	    	System.out.println("Training Lead: " + trainingLead);
 	    	System.out.println("Additional Personnel: " + additionalPersonnelToReturn);
 	    	//-----------------------------------------------------------console display test end---------------------------
+	    	
+	        new TrainingCall(eventDate, trainingTypeComboBoxSelection, trainingDuration, trainingLead, additionalPersonnelToReturn);
 		//----------------------------------------------------------------------------SUBMISSION SECTION---------------------------------------------------------------------
  		});
  		Button goBackButton = new Button("Go Back");

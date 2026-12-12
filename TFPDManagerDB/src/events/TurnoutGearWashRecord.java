@@ -1,6 +1,7 @@
 package events;
 
 import java.sql.SQLException;
+import java.time.LocalDate;
 
 import application.UserOptionsHub;
 import javafx.collections.ObservableList;
@@ -9,6 +10,7 @@ import javafx.geometry.Pos;
 import javafx.scene.Cursor;
 import javafx.scene.Group;
 import javafx.scene.Scene;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.CheckBox;
 import javafx.scene.control.ComboBox;
@@ -87,6 +89,45 @@ public class TurnoutGearWashRecord
  		
  		Button gearWashSubmitButton = new Button("Submit");
  		gearWashSubmitBox.setMargin(gearWashSubmitButton, new Insets(0, 0, 20, 0));
+ 		gearWashSubmitButton.setOnMouseClicked(event -> 
+ 		{
+ 			
+		//----------------------------------------------------------------------------SUBMISSION SECTION---------------------------------------------------------------------
+ 			
+		    if (eventDatePicker.getValue() == null)
+		    {
+		        new Alert(Alert.AlertType.ERROR, "Select an event date.").showAndWait();
+		        return;
+		    }
+		    LocalDate selectedDate = eventDatePicker.getValue();
+		    String eventDate = selectedDate.toString();
+		    
+	    	String gearWashReasonToReturn = gearWashTypeComboBox.getSelectionModel().getSelectedItem();
+	    	if (gearWashReasonToReturn == null)
+	    	{
+	    	    new Alert(Alert.AlertType.ERROR, "Select a gear wash reason.").showAndWait();
+	    	    return;
+	    	}
+	    	
+	    	String gearWashDescriptionToReturn = gearCommentTA.getText().trim();
+	    	if(gearWashDescriptionToReturn.isBlank())
+	    	{
+	    		  new Alert(Alert.AlertType.ERROR, "Please provide a brief description.").showAndWait();
+		    	    return;
+	    	}
+	    	
+	    	System.out.println();
+	    	System.out.println("----------------------------------------Gear Wash Console Information-------------------------------------");
+	    	System.out.println("Date of gear wash: " + eventDate);
+	    	System.out.println("Reason for gear wash: " + gearWashReasonToReturn);
+	    	System.out.println("Description: " + gearWashDescriptionToReturn);
+	    	
+	    	new GearWashingCall(eventDate, gearWashReasonToReturn , gearWashDescriptionToReturn);
+	    	
+		//----------------------------------------------------------------------------SUBMISSION SECTION---------------------------------------------------------------------
+ 		});
+ 		
+ 		
  		Button goBackButton = new Button("Go Back");
  		gearWashSubmitBox.setMargin(goBackButton, new Insets(20, 0, 20, 0));
  		goBackButton.setOnMouseClicked(event -> 
