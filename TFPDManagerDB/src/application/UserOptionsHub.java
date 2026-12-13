@@ -70,8 +70,13 @@ public class UserOptionsHub
 		Button createNewUser = new Button("Create New User");
 		Button editExisting = new Button ("Edit Existing User");
 		Button changePassword = new Button ("Change Password");
+		Button configureEmailLists = new Button ("Configure Email Lists");
+		if(userSecurityLevel < 3)
+		{
+			configureEmailLists.setDisable(true);
+		}
 		
-		userNavBar.getChildren().addAll(createNewUser,editExisting,changePassword);
+		userNavBar.getChildren().addAll(createNewUser,editExisting,changePassword, configureEmailLists);
 		for (javafx.scene.Node node : userNavBar.getChildren()) 
 		{
 			
@@ -120,6 +125,12 @@ public class UserOptionsHub
 		changePassword.setOnAction(event -> {
 			System.out.println(enteredUsername +" pressed change password.");
 			ResetPassword.resetPasswordForm(enteredUsername, userSecurityLevel, mainArea, navBar, root, scene);
+			
+		});
+		
+		configureEmailLists.setOnAction(event -> 
+		{
+		    EmailUpdaterHub.showEmailUpdaterHub(enteredUsername, userSecurityLevel, mainArea, navBar, root, scene);
 			
 		});
 		

@@ -1,0 +1,14 @@
+package application;
+
+import javafx.scene.Group;
+import javafx.scene.Scene;
+import javafx.scene.layout.VBox;
+
+public class GenericEmailListWindow 
+
+{
+	public static void genericEmailWindow(VBox mainArea, VBox navBar, Group root, Scene scene, int userSecurityLevel, String enteredUsername)
+	{
+		
+	}
+}

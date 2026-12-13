@@ -1,0 +1,29 @@
+package application;
+
+import javafx.geometry.Insets;
+import javafx.geometry.Pos;
+import javafx.scene.Group;
+import javafx.scene.Scene;
+import javafx.scene.layout.VBox;
+
+public class GenericEmailListWindow 
+
+{
+	public static void genericEmailWindow(VBox mainArea, VBox navBar, Group root, Scene scene, int userSecurityLevel, String enteredUsername, String buttonPressed)
+	{
+		mainArea.getChildren().clear();
+		
+		mainArea.setStyle("-fx-background-color: linear-gradient(" + "from 0% 0% to 0% 100%, " + "#FFFFFF 0%, " + "#acd1f2 100%" +");");
+		mainArea.setAlignment(Pos.TOP_LEFT);
+		mainArea.setPadding(new Insets(10,10,10,10));
+		mainArea.layoutXProperty().bind(navBar.prefWidthProperty().add(scene.widthProperty().subtract(navBar.prefWidthProperty()).subtract(mainArea.prefWidthProperty()).divide(2)));
+		mainArea.layoutYProperty().bind(navBar.layoutYProperty());
+		mainArea.prefWidthProperty().bind(scene.widthProperty().subtract(navBar.prefWidthProperty()).multiply(0.85));
+		mainArea.prefHeightProperty().bind(scene.heightProperty().subtract(navBar.layoutYProperty()).multiply(1));
+		mainArea.setSpacing(10);
+		mainArea.setFillWidth(true);
+		mainArea.setAlignment(Pos.TOP_CENTER);
+		
+		
+	}
+}

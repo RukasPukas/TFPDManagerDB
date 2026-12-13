@@ -4,6 +4,10 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.util.Collections;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
 
 import application.DatabaseConnection;
 import javafx.collections.FXCollections;
@@ -397,5 +401,40 @@ public class PopulateLists
 	        }
 
 	    return selectablePRLocations;
+	}
+	
+	public static Set<String> getGearWashingRecipients() throws SQLException {
+	    String sql = "SELECT userName FROM users WHERE gearWashEmail = TRUE";
+	    Set<String> recipients = new HashSet<>();
+
+	    try (Connection conn = DatabaseConnection.getConnection();
+	         PreparedStatement stmt = conn.prepareStatement(sql);
+	         ResultSet rs = stmt.executeQuery()) {
+	        while (rs.next()) {
+	            recipients.add(rs.getString("userName"));
+	        }
+	    }
+
+	    return recipients;
+	}
+	
+	public static void saveGearWashingRecipients(List<String> selectedUsers)
+	        throws SQLException {
+	    String sql = "UPDATE users SET gearWashEmail = FALSE";
+
+	    if (!selectedUsers.isEmpty()) {
+	        String placeholders = String.join(", ",
+	                Collections.nCopies(selectedUsers.size(), "?"));
+	        sql = "UPDATE users SET gearWashEmail = (userName IN ("
+	                + placeholders + "))";
+	    }
+
+	    try (Connection conn = DatabaseConnection.getConnection();
+	         PreparedStatement stmt = conn.prepareStatement(sql)) {
+	        for (int i = 0; i < selectedUsers.size(); i++) {
+	            stmt.setString(i + 1, selectedUsers.get(i));
+	        }
+	        stmt.executeUpdate();
+	    }
 	}
 }
