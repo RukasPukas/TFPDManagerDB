@@ -4,6 +4,7 @@ import java.sql.SQLException;
 import java.time.LocalDate;
 
 import application.UserOptionsHub;
+import jakarta.mail.MessagingException;
 import javafx.collections.ObservableList;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
@@ -123,6 +124,30 @@ public class TurnoutGearWashRecord
 	    	System.out.println("Description: " + gearWashDescriptionToReturn);
 	    	
 	    	new GearWashingCall(eventDate, gearWashReasonToReturn , gearWashDescriptionToReturn);
+	    	
+	    	if(notifyCB.isSelected())
+	    	{
+	    		try 
+	    		{
+	    			new GearWashEmailService(enteredUsername, gearWashReasonToReturn, gearWashDescriptionToReturn);
+				} 
+	    		catch (SQLException e) 
+	    		{
+					new Alert(Alert.AlertType.ERROR, "Failed to generate notfication email due to list populating error.").showAndWait();
+					e.printStackTrace();
+					
+				}
+	    		catch (MessagingException e)
+	    		{
+					new Alert(Alert.AlertType.ERROR, "Failed to generate notfication email.").showAndWait();
+					e.printStackTrace();
+				} 
+	    		
+	
+
+	    	}
+    		System.out.println("Gear Wash submission complete...");
+			EventHub.eventHubInitializer(enteredUsername, userSecurityLevel, mainArea, navBar, root, scene);
 	    	
 		//----------------------------------------------------------------------------SUBMISSION SECTION---------------------------------------------------------------------
  		});

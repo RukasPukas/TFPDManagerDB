@@ -256,12 +256,9 @@ public class CreateNewUserService {
     	        );
 
     	        Transport.send(message);
-    	        System.out.println("Welcome Email was sent");
+    	        System.out.println("Welcome Gear Wash Email was sent");
     	}
-    	else 
-    	{
-    		System.out.println("\nWelcome message declined.\n");
-    	}
+
 
   
 }
