@@ -22,6 +22,7 @@ import javafx.scene.layout.VBox;
 import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
 import javafx.scene.text.Text;
+import universal.ChangeRecorderService;
 import universal.PopulateLists;
 import universal.Styling;
 import javafx.scene.control.Alert;
@@ -653,6 +654,23 @@ public class EMSEvent
 		    		
 		    	
 	    	//END START GATHERING INFORMATION--------------------------------------------------------------------------------------------------
+		    	
+		    // save information from form here------------------------------
+		    	try 
+		    	{
+		    	    long eventId = EMSCallRepository.saveEMSCall(call);
+		    	    new Alert(Alert.AlertType.INFORMATION, "EMS run saved. Event ID: " + eventId).showAndWait();
+					System.out.println(enteredUsername + " submitted a EMS Event form.");
+					String eventInformation = new String(enteredUsername + " created a new EMS event for the following runs:\n" + runYearText + "-" + runNumberText);
+					ChangeRecorderService.logChange(enteredUsername, eventInformation);
+					EventHub.eventHubInitializer(enteredUsername, userSecurityLevel, mainArea, navBar, root, scene);
+		    	    
+		    	}
+		    	catch (SQLException e)
+		    	{
+		    	    e.printStackTrace();
+		    	    new Alert(Alert.AlertType.ERROR, "Could not save the EMS run.").showAndWait();
+		    	}
 		    	
 		});
 		

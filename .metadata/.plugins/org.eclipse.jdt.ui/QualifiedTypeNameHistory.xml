@@ -16,7 +16,7 @@
     <fullyQualifiedTypeName name="javax.swing.GroupLayout.Alignment"/>
     <fullyQualifiedTypeName name="javafx.geometry.Pos"/>
     <fullyQualifiedTypeName name="universal.AddListItemService"/>
-    <fullyQualifiedTypeName name="universal.ChangeRecorderService"/>
     <fullyQualifiedTypeName name="universal.Styling"/>
     <fullyQualifiedTypeName name="javafx.scene.control.Alert.AlertType"/>
+    <fullyQualifiedTypeName name="universal.ChangeRecorderService"/>
 </qualifiedTypeNameHistroy>

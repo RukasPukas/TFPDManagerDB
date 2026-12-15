@@ -3576,3 +3576,53 @@
 2026-12-14 02:32:21.622: [INFO] BookmarksLoadDropped droppedNodes=0
 2026-12-14 02:32:21.622: [INFO] BookmarksSnapshot Startup total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
 2026-12-14 02:54:59.216: [INFO] BookmarksSnapshot Shutdown total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-15 03:01:39.025: [INFO] CurrentProfilePath: C:\Users\16184\Desktop\TFPDManagerDB\.metadata\.plugins\org.eclipse.swt\EBWebView\Default
+2026-12-15 03:01:39.025: [INFO] Profiles total count: 1
+2026-12-15 03:01:39.025: [INFO] Profile: name=Profile 1 path=C:\Users\16184\Desktop\TFPDManagerDB\.metadata\.plugins\org.eclipse.swt\EBWebView\Default lastActive=2026-12-13T03:23:05.060Z
+2026-12-15 03:01:39.025: [INFO] LastUsedProfileDir: C:\Users\16184\Desktop\TFPDManagerDB\.metadata\.plugins\org.eclipse.swt\EBWebView\Default
+2026-12-15 03:01:39.025: [INFO] MostRecentlyActiveProfile: name=Profile 1 path=C:\Users\16184\Desktop\TFPDManagerDB\.metadata\.plugins\org.eclipse.swt\EBWebView\Default lastActive=2026-12-13T03:23:05.060Z
+2026-12-15 03:01:39.025: [INFO] OnDoneLoading sync enabled: 0
+2026-12-15 03:01:39.025: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2026-12-15 03:01:39.025: [INFO] BookmarksLoadDropped droppedNodes=0
+2026-12-15 03:01:39.025: [INFO] BookmarksSnapshot Startup total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-15 03:10:16.575: [INFO] BookmarksSnapshot Shutdown total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-15 03:13:21.663: [INFO] CurrentProfilePath: C:\Users\16184\Desktop\TFPDManagerDB\.metadata\.plugins\org.eclipse.swt\EBWebView\Default
+2026-12-15 03:13:21.663: [INFO] Profiles total count: 1
+2026-12-15 03:13:21.663: [INFO] Profile: name=Profile 1 path=C:\Users\16184\Desktop\TFPDManagerDB\.metadata\.plugins\org.eclipse.swt\EBWebView\Default lastActive=2026-12-13T03:23:05.060Z
+2026-12-15 03:13:21.663: [INFO] LastUsedProfileDir: C:\Users\16184\Desktop\TFPDManagerDB\.metadata\.plugins\org.eclipse.swt\EBWebView\Default
+2026-12-15 03:13:21.663: [INFO] MostRecentlyActiveProfile: name=Profile 1 path=C:\Users\16184\Desktop\TFPDManagerDB\.metadata\.plugins\org.eclipse.swt\EBWebView\Default lastActive=2026-12-13T03:23:05.060Z
+2026-12-15 03:13:21.663: [INFO] OnDoneLoading sync enabled: 0
+2026-12-15 03:13:21.663: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2026-12-15 03:13:21.663: [INFO] BookmarksLoadDropped droppedNodes=0
+2026-12-15 03:13:21.663: [INFO] BookmarksSnapshot Startup total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-15 03:13:40.950: [INFO] BookmarksSnapshot Shutdown total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-15 03:14:21.305: [INFO] CurrentProfilePath: C:\Users\16184\Desktop\TFPDManagerDB\.metadata\.plugins\org.eclipse.swt\EBWebView\Default
+2026-12-15 03:14:21.305: [INFO] Profiles total count: 1
+2026-12-15 03:14:21.305: [INFO] Profile: name=Profile 1 path=C:\Users\16184\Desktop\TFPDManagerDB\.metadata\.plugins\org.eclipse.swt\EBWebView\Default lastActive=2026-12-13T03:23:05.060Z
+2026-12-15 03:14:21.305: [INFO] LastUsedProfileDir: C:\Users\16184\Desktop\TFPDManagerDB\.metadata\.plugins\org.eclipse.swt\EBWebView\Default
+2026-12-15 03:14:21.305: [INFO] MostRecentlyActiveProfile: name=Profile 1 path=C:\Users\16184\Desktop\TFPDManagerDB\.metadata\.plugins\org.eclipse.swt\EBWebView\Default lastActive=2026-12-13T03:23:05.060Z
+2026-12-15 03:14:21.305: [INFO] OnDoneLoading sync enabled: 0
+2026-12-15 03:14:21.305: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2026-12-15 03:14:21.305: [INFO] BookmarksLoadDropped droppedNodes=0
+2026-12-15 03:14:21.305: [INFO] BookmarksSnapshot Startup total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-15 03:14:26.025: [INFO] BookmarksSnapshot Shutdown total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-15 03:14:31.009: [INFO] CurrentProfilePath: C:\Users\16184\Desktop\TFPDManagerDB\.metadata\.plugins\org.eclipse.swt\EBWebView\Default
+2026-12-15 03:14:31.009: [INFO] Profiles total count: 1
+2026-12-15 03:14:31.009: [INFO] Profile: name=Profile 1 path=C:\Users\16184\Desktop\TFPDManagerDB\.metadata\.plugins\org.eclipse.swt\EBWebView\Default lastActive=2026-12-13T03:23:05.060Z
+2026-12-15 03:14:31.009: [INFO] LastUsedProfileDir: C:\Users\16184\Desktop\TFPDManagerDB\.metadata\.plugins\org.eclipse.swt\EBWebView\Default
+2026-12-15 03:14:31.009: [INFO] MostRecentlyActiveProfile: name=Profile 1 path=C:\Users\16184\Desktop\TFPDManagerDB\.metadata\.plugins\org.eclipse.swt\EBWebView\Default lastActive=2026-12-13T03:23:05.060Z
+2026-12-15 03:14:31.009: [INFO] OnDoneLoading sync enabled: 0
+2026-12-15 03:14:31.009: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2026-12-15 03:14:31.009: [INFO] BookmarksLoadDropped droppedNodes=0
+2026-12-15 03:14:31.009: [INFO] BookmarksSnapshot Startup total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-15 03:23:32.753: [INFO] BookmarksSnapshot Shutdown total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-15 03:23:32.863: [INFO] CurrentProfilePath: C:\Users\16184\Desktop\TFPDManagerDB\.metadata\.plugins\org.eclipse.swt\EBWebView\Default
+2026-12-15 03:23:32.863: [INFO] Profiles total count: 1
+2026-12-15 03:23:32.863: [INFO] Profile: name=Profile 1 path=C:\Users\16184\Desktop\TFPDManagerDB\.metadata\.plugins\org.eclipse.swt\EBWebView\Default lastActive=2026-12-13T03:23:05.060Z
+2026-12-15 03:23:32.863: [INFO] LastUsedProfileDir: C:\Users\16184\Desktop\TFPDManagerDB\.metadata\.plugins\org.eclipse.swt\EBWebView\Default
+2026-12-15 03:23:32.863: [INFO] MostRecentlyActiveProfile: name=Profile 1 path=C:\Users\16184\Desktop\TFPDManagerDB\.metadata\.plugins\org.eclipse.swt\EBWebView\Default lastActive=2026-12-13T03:23:05.060Z
+2026-12-15 03:23:32.863: [INFO] OnDoneLoading sync enabled: 0
+2026-12-15 03:23:32.863: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2026-12-15 03:23:32.863: [INFO] BookmarksLoadDropped droppedNodes=0
+2026-12-15 03:23:32.863: [INFO] BookmarksSnapshot Startup total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-15 03:30:01.669: [INFO] BookmarksSnapshot Shutdown total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
