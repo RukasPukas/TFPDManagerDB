@@ -123,7 +123,18 @@ public class TurnoutGearWashRecord
 	    	System.out.println("Reason for gear wash: " + gearWashReasonToReturn);
 	    	System.out.println("Description: " + gearWashDescriptionToReturn);
 	    	
-	    	new GearWashingCall(eventDate, gearWashReasonToReturn , gearWashDescriptionToReturn);
+	    	 GearWashingCall call = new GearWashingCall (enteredUsername, eventDate, gearWashReasonToReturn , gearWashDescriptionToReturn);
+	    	 
+		    	try 
+		    	{
+					GearWashingRepository.saveGearWashRecord(call);
+				} 
+		    	catch (SQLException e) 
+		    	{
+					new Alert(Alert.AlertType.ERROR, "Failed to add event data to gearwashing table..").showAndWait();
+					e.printStackTrace();
+					return;
+				}
 	    	
 	    	if(notifyCB.isSelected())
 	    	{
@@ -146,7 +157,9 @@ public class TurnoutGearWashRecord
 	
 
 	    	}
+
     		System.out.println("Gear Wash submission complete...");
+    		new Alert(Alert.AlertType.INFORMATION, "Gear washing record recorded.").showAndWait();
 			EventHub.eventHubInitializer(enteredUsername, userSecurityLevel, mainArea, navBar, root, scene);
 	    	
 		//----------------------------------------------------------------------------SUBMISSION SECTION---------------------------------------------------------------------

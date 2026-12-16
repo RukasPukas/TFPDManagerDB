@@ -1,0 +1,12 @@
+package events;
+
+import java.sql.SQLException;
+
+public class GearWashingRepository 
+{
+	public static long saveGearWashRecord(GearWashingCall call) throws SQLException 
+	{
+		
+	}
+	
+}

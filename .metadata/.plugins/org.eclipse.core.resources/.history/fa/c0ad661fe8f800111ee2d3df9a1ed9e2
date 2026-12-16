@@ -1,0 +1,46 @@
+package events;
+
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.SQLException;
+
+import application.DatabaseConnection;
+
+public class GearWashingRepository 
+{
+	public static void saveGearWashRecord(GearWashingCall call) throws SQLException 
+	{
+        String gearWashSQL = """
+        					INSERT INTO gearwashing (submittedBy, washDate, gearWashReason, gearWashDescription) VALUES (?, ?, ?, ?)
+        					""";
+        
+        try (Connection conn = DatabaseConnection.getConnection())
+        {
+        	conn.setAutoCommit(false);
+        	
+            try (PreparedStatement stmt = conn.prepareStatement(gearWashSQL)) {
+                stmt.setString(1, call.getSubmittingUser());
+                stmt.setString(2, call.getGearWashDate());
+                stmt.setString(3, call.getRunNumber());
+                stmt.setTime(4, callTime);
+
+                stmt.executeUpdate();
+            }
+        	
+        	conn.commit();
+        }
+        catch (SQLException | RuntimeException e)
+        {
+            try 
+            {
+               
+            } 
+            catch (SQLException rollbackError) 
+            {
+                e.addSuppressed(rollbackError);
+            }
+            throw e;
+        }
+	}
+	
+}

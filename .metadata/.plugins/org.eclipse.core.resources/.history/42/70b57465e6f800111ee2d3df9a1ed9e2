@@ -1,0 +1,22 @@
+package events;
+
+import java.sql.Connection;
+import java.sql.SQLException;
+
+import application.DatabaseConnection;
+
+public class GearWashingRepository 
+{
+	public static void saveGearWashRecord(GearWashingCall call) throws SQLException 
+	{
+        String gearWashSQL = """
+        					INSERT INTO gearwashing (submittedBy, washDate, gearWashReason, gearWashDescription) VALUES (?, ?, ?, ?)
+        					""";
+        
+        try (Connection conn = DatabaseConnection.getConnection())
+        {
+        	
+        }
+	}
+	
+}

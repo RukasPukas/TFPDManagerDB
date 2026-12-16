@@ -31,7 +31,8 @@ public class EMSCallRepository {
         int hhmm = call.getCallTime();
         Time callTime = Time.valueOf(LocalTime.of(hhmm / 100, hhmm % 100));
 
-        try (Connection conn = DatabaseConnection.getConnection()) {
+        try (Connection conn = DatabaseConnection.getConnection())
+        {
             conn.setAutoCommit(false);
 
             try {
@@ -72,7 +73,9 @@ public class EMSCallRepository {
 
                 conn.commit();
                 return eventId;
-            } catch (SQLException | RuntimeException e) {
+            } 
+            catch (SQLException | RuntimeException e) 
+            {
                 try {
                     conn.rollback();
                 } catch (SQLException rollbackError) {
