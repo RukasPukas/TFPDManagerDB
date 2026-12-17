@@ -17,6 +17,6 @@
     <fullyQualifiedTypeName name="javafx.geometry.Pos"/>
     <fullyQualifiedTypeName name="universal.AddListItemService"/>
     <fullyQualifiedTypeName name="universal.Styling"/>
-    <fullyQualifiedTypeName name="universal.ChangeRecorderService"/>
     <fullyQualifiedTypeName name="javafx.scene.control.Alert.AlertType"/>
+    <fullyQualifiedTypeName name="universal.ChangeRecorderService"/>
 </qualifiedTypeNameHistroy>

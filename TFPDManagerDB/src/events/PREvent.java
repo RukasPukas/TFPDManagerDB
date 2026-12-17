@@ -23,6 +23,7 @@ import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
 import javafx.scene.text.Text;
+import universal.ChangeRecorderService;
 import universal.PopulateLists;
 import universal.Styling;
 
@@ -97,8 +98,24 @@ public class PREvent
 	    	System.out.println("Date of PR Event: " + eventDate);
 	    	System.out.println("Event Location: " + eventLocationSelection);
 	    	
-	    	new PRCall(eventDate, eventLocationSelection);
+	    	PRCall call = new PRCall(eventDate, eventLocationSelection);
+	    	try 
+	    	{
+				PRRepository.savePRRecord(call);
+				String eventInformation = enteredUsername + " has submitted a new PR event for the date of: " + eventDate + " at the location of: " + eventLocationSelection;
+				ChangeRecorderService.logChange(enteredUsername, eventInformation);
+				new Alert(Alert.AlertType.INFORMATION, "PR Event recored to the database.").showAndWait();
+				EventHub.eventHubInitializer(enteredUsername, userSecurityLevel, mainArea, navBar, root, scene);
+				
+			} 
+	    	catch (SQLException e) 
+	    	{
+	    		new Alert(Alert.AlertType.ERROR, "Failed to save to PR record to database.").showAndWait();
+				e.printStackTrace();
+			}
 	    	
+	    	
+
 		    
 		    
 		//--------------------------------------------------------------------------------SUBMISSION SECTION---------------------------------------------------------------------------	

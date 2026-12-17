@@ -1,0 +1,33 @@
+package events;
+
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.SQLException;
+
+import application.DatabaseConnection;
+
+public class PRRepository 
+{
+	public static void savePRRecord(PRCall call) throws SQLException 
+	{
+        String PRSQL = """
+        					INSERT INTO pr_events (pr_description) VALUES (?)
+        					""";
+        
+        try (Connection conn = DatabaseConnection.getConnection())
+        {
+        	conn.setAutoCommit(false);
+        	
+            try (PreparedStatement stmt = conn.prepareStatement(PRSQL)) {
+                stmt.setString(1, call.getPRDescription());
+
+
+                stmt.executeUpdate();
+            }
+        	
+        	conn.commit();
+        }
+
+	}
+
+}
