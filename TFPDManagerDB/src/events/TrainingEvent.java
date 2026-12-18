@@ -28,6 +28,7 @@ import javafx.scene.layout.VBox;
 import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
 import javafx.scene.text.Text;
+import universal.ChangeRecorderService;
 import universal.PopulateLists;
 import universal.Styling;
 
@@ -248,7 +249,23 @@ public class TrainingEvent
 	    	System.out.println("Additional Personnel: " + additionalPersonnelToReturn);
 	    	//-----------------------------------------------------------console display test end---------------------------
 	    	
-	        new TrainingCall(eventDate, trainingTypeComboBoxSelection, trainingDuration, trainingLead, additionalPersonnelToReturn);
+	         TrainingCall call = new TrainingCall(eventDate, trainingTypeComboBoxSelection, trainingDuration, trainingLead, additionalPersonnelToReturn);
+	        
+	         try
+	         {
+	        	 
+				TrainingRepository.saveTrainingEvent(call);
+				new Alert(Alert.AlertType.INFORMATION, "Training event saved.").showAndWait();
+				String changesMade = enteredUsername + " created a new training event for the date of: " + eventDate + " with the training type of: " + trainingTypeComboBoxSelection;
+				ChangeRecorderService.logChange(enteredUsername, changesMade);
+				EventHub.eventHubInitializer(enteredUsername, userSecurityLevel, mainArea, navBar, root, scene);
+			}
+	         catch (SQLException e) {
+				
+	        	 new Alert(Alert.AlertType.ERROR, "Failed to save the training event.").showAndWait();
+	        	 System.out.println("Save of training event failed.");
+	        	 e.printStackTrace();
+			}
 		//----------------------------------------------------------------------------SUBMISSION SECTION---------------------------------------------------------------------
  		});
  		Button goBackButton = new Button("Go Back");
