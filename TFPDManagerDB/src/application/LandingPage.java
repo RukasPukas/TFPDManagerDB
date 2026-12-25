@@ -6,7 +6,9 @@ import events.EventHub;
 
 import java.sql.SQLException;
 
-
+import application.EventListRepository.EventListItem;
+import javafx.collections.FXCollections;
+import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 
 import javafx.scene.Cursor;
@@ -14,9 +16,11 @@ import javafx.scene.Group;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
+import javafx.scene.control.ListView;
 import javafx.scene.control.TextArea;
 
 import javafx.scene.layout.HBox;
+import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.scene.paint.CycleMethod;
@@ -103,6 +107,15 @@ public class LandingPage
 		VBox eventBoard = new VBox();
 		eventBoard.setStyle("-fx-background-color: linear-gradient(" +"from 0% 0% to 0% 100%, " +"#234C6B 0%, " +"#0e202e 100%" +");" +"-fx-background-radius: 15;");
 		eventBoard.setPrefSize(350, 575);
+		eventBoard.setPadding(new Insets(10));
+
+		ListView<EventListItem> eventList = new ListView<>();
+		eventList.setItems(FXCollections.observableArrayList(EventListRepository.getEvents()));
+		eventList.setStyle("-fx-font-family: 'Menlo'; " + "-fx-font-size: 10px; " +  "-fx-font-weight: bold;");
+
+		VBox.setVgrow(eventList, Priority.ALWAYS);
+		eventBoard.getChildren().add(eventList);
+		
 		
 		Text eventHeader = new Text("Event Log");
 		eventHeader.setFont(Font.font("Menlo",FontWeight.BOLD,24));

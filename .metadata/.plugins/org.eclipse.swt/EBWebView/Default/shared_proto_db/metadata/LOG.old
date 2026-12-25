@@ -1,3 +1,5 @@
-2026/12/17-19:57:59.202 2c0c Reusing MANIFEST C:\Users\16184\Desktop\TFPDManagerDB\.metadata\.plugins\org.eclipse.swt\EBWebView\Default\shared_proto_db\metadata/MANIFEST-000001
-2026/12/17-19:57:59.203 2c0c Recovering log #3
-2026/12/17-19:57:59.203 2c0c Reusing old log C:\Users\16184\Desktop\TFPDManagerDB\.metadata\.plugins\org.eclipse.swt\EBWebView\Default\shared_proto_db\metadata/000003.log 
+2026/12/24-21:49:04.082 8ec Recovering log #13
+2026/12/24-21:49:04.082 8ec Level-0 table #16: started
+2026/12/24-21:49:04.085 8ec Level-0 table #16: 124 bytes OK
+2026/12/24-21:49:04.094 8ec Delete type=0 #13
+2026/12/24-21:49:04.094 8ec Delete type=3 #11

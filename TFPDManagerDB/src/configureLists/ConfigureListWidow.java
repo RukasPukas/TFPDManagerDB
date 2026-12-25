@@ -345,6 +345,15 @@ public class ConfigureListWidow
       		    System.out.println("Item to be deleted: " + itemToDelete);
       		    System.out.println("Table to be edited: " + finalTableToEdit);
       		    System.out.println(("Column to be edited: " + finalColumnToEdit));
+      		    if(itemToDelete.equals("Treat/Transport"))
+      		    	{
+      		    	Alert cannotAlert = new Alert(Alert.AlertType.WARNING);
+      		    	cannotAlert.setTitle("Protected Item");
+      		    	cannotAlert.setHeaderText("Cannot delete this item.");
+      	      		Optional<ButtonType> result =cannotAlert.showAndWait();
+      	      		return;
+      		    	}
+      		    
       		  Alert confirmationAlert = new Alert(Alert.AlertType.CONFIRMATION);
       		confirmationAlert.setTitle("Confirm Action");
       		confirmationAlert.setHeaderText("Are you sure?");

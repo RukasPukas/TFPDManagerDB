@@ -1,3 +1,5 @@
-2026/12/17-19:58:41.954 2520 Reusing MANIFEST C:\Users\16184\Desktop\TFPDManagerDB\.metadata\.plugins\org.eclipse.swt\EBWebView\Default\Local Storage\leveldb/MANIFEST-000001
-2026/12/17-19:58:41.957 2520 Recovering log #3
-2026/12/17-19:58:41.961 2520 Reusing old log C:\Users\16184\Desktop\TFPDManagerDB\.metadata\.plugins\org.eclipse.swt\EBWebView\Default\Local Storage\leveldb/000003.log 
+2026/12/24-21:53:12.539 4178 Recovering log #15
+2026/12/24-21:53:12.540 4178 Level-0 table #17: started
+2026/12/24-21:53:12.540 4178 Level-0 table #17: 0 bytes OK
+2026/12/24-21:53:12.564 4178 Delete type=0 #15
+2026/12/24-21:53:12.564 4178 Delete type=3 #14

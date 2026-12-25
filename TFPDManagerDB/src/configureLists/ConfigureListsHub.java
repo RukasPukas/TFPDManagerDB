@@ -14,6 +14,8 @@ import javafx.scene.Group;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
+import javafx.scene.control.ScrollPane;
+import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.scene.paint.CycleMethod;
@@ -113,10 +115,26 @@ public class ConfigureListsHub
 				
 		
 		
-		mainArea.getChildren().addAll(departmentVehicles, emsDispositions, emsMAOptions, fireDepartments, fireDispositions, gearWashingReasons, hospitalDestinations, pdOptions,
-				prLocations, trainingTypes);
+		VBox buttonContainer = new VBox();
+		buttonContainer.setAlignment(Pos.TOP_CENTER);
+
+		buttonContainer.getChildren().addAll(
+		    departmentVehicles, emsDispositions, emsMAOptions,
+		    fireDepartments, fireDispositions, gearWashingReasons,
+		    hospitalDestinations, pdOptions, prLocations, trainingTypes
+		);
+
+		ScrollPane buttonScrollPane = new ScrollPane(buttonContainer);
+		buttonScrollPane.setFitToWidth(true);
+		buttonScrollPane.setHbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
+		buttonScrollPane.setVbarPolicy(ScrollPane.ScrollBarPolicy.AS_NEEDED);
+		buttonScrollPane.setMinHeight(0);
+		buttonScrollPane.setStyle("-fx-background: transparent; -fx-background-color: transparent;");
+
+		VBox.setVgrow(buttonScrollPane, Priority.ALWAYS);
+		mainArea.getChildren().add(buttonScrollPane);
 		
-		for (javafx.scene.Node node : mainArea.getChildren()) 
+		for (javafx.scene.Node node : buttonContainer.getChildren())
 		{
 			
 		    if (node instanceof Button button) {
