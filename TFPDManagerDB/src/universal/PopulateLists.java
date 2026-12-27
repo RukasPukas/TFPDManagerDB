@@ -437,4 +437,36 @@ public class PopulateLists
 	        stmt.executeUpdate();
 	    }
 	}
+	
+	public static ObservableList<String> workHourTypes() throws SQLException
+	{
+	    ObservableList<String> selectableWorkTypes =  FXCollections.observableArrayList();
+
+
+		    
+	        String workTypesSQL = """
+	                SELECT type_of_work
+	                FROM worktypes
+	                WHERE type_of_work IS NOT NULL
+	                ORDER BY type_of_work ASC
+	                """;
+
+	        
+	        try (Connection connection = DatabaseConnection.getConnection(); 
+	        		PreparedStatement checkStatement = connection.prepareStatement(workTypesSQL)) 
+	        {
+
+
+	            
+	            try (ResultSet results = checkStatement.executeQuery())
+	            {
+	                while (results.next())
+	                {
+	                	selectableWorkTypes.add(results.getString("type_of_work"));
+	                }
+	            }
+	        }
+
+	    return selectableWorkTypes;
+	}
 }

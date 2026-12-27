@@ -265,6 +265,25 @@ public class ConfigureListWidow
 			}
     	}
     	
+    	else if(listPopulatorToRun == "selectableWorkTypes")
+    	{
+    		configureListPage.setTitle("Edit Available Work Hour Types");
+    		headerContent = "Edit Available Work Types";
+    		try 
+    		{
+				listContent = FXCollections.observableArrayList(PopulateLists.workHourTypes());
+			} 
+    		catch (SQLException e) {
+				System.out.println("Error loading Work Hour Types List.");
+				Alert tableNotFound = new Alert(Alert.AlertType.ERROR);
+				tableNotFound.setTitle("Error loading Work Hour Types List. ");
+				tableNotFound.setHeaderText("Please contact IT assistance at LukiSoft.");
+				tableNotFound.showAndWait();
+				return;
+			
+			}
+    	}
+    	
     	listHeader = new Text (headerContent);
     	listHolder = new ListView<>(listContent);
     	final ListView<String> finalListHolder = listHolder;
@@ -345,7 +364,9 @@ public class ConfigureListWidow
       		    System.out.println("Item to be deleted: " + itemToDelete);
       		    System.out.println("Table to be edited: " + finalTableToEdit);
       		    System.out.println(("Column to be edited: " + finalColumnToEdit));
-      		    if(itemToDelete.equals("Treat/Transport"))
+      		    if(itemToDelete.equals("Treat/Transport") || itemToDelete.equals("Regular Shift")|| itemToDelete.equals("Voluntary Over Time")
+      		    		|| itemToDelete.equals("Mandatory Over Time")|| itemToDelete.equals("Bereavement Leave")|| itemToDelete.equals("Vacation Time")
+      		    		|| itemToDelete.equals("Sick Time")|| itemToDelete.equals("Shift Trade")|| itemToDelete.equals("Training Time"))
       		    	{
       		    	Alert cannotAlert = new Alert(Alert.AlertType.WARNING);
       		    	cannotAlert.setTitle("Protected Item");

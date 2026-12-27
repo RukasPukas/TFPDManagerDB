@@ -112,6 +112,13 @@ public class ConfigureListsHub
 		
 		});
 
+		Button workHourTypes = new Button ("Work Hour Types");
+		workHourTypes.setOnAction
+		(event ->{
+			listPopulatorToRun = "selectableWorkTypes";
+			ConfigureListWidow.showWindow( enteredUsername,  userSecurityLevel,  mainArea,  navBar,   listPopulatorToRun);
+		
+		});
 				
 		
 		
@@ -121,7 +128,8 @@ public class ConfigureListsHub
 		buttonContainer.getChildren().addAll(
 		    departmentVehicles, emsDispositions, emsMAOptions,
 		    fireDepartments, fireDispositions, gearWashingReasons,
-		    hospitalDestinations, pdOptions, prLocations, trainingTypes
+		    hospitalDestinations, pdOptions, prLocations, trainingTypes,
+		    workHourTypes
 		);
 
 		ScrollPane buttonScrollPane = new ScrollPane(buttonContainer);

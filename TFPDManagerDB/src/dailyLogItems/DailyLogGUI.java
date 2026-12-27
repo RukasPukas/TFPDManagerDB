@@ -2,6 +2,9 @@ package dailyLogItems;
 
 import java.sql.SQLException;
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.List;
 
 import application.EventListRepository;
 import application.UserOptionsHub;
@@ -81,16 +84,20 @@ public class DailyLogGUI
                 "-fx-background-radius: 8;");
         personnelBar.setPadding(new Insets(15, 20, 15, 20));
         
-        ListView<String> personnelWorking = new ListView<>();
+        ListView<ShiftWorkerRecord> personnelWorking = new ListView<>();
         personnelWorking.prefWidthProperty().bind(personnelBar.widthProperty().multiply(0.96));
         personnelWorking.setMaxWidth(Region.USE_PREF_SIZE);
         personnelWorking.setPrefHeight(150);
+        
 
         personnelWorking.getSelectionModel().setSelectionMode(SelectionMode.MULTIPLE);
         personnelWorking.setStyle(
                 "-fx-selection-bar: #39414d;" +
                 "-fx-selection-bar-non-focused: #22d4b0;" +
-                "-fx-selection-bar-text: white;"
+                "-fx-selection-bar-text: white;" +
+                "-fx-font-family: 'Menlo';" +
+                "-fx-font-weight: bold;" +
+                "-fx-font-size: 14px;"
         );
         
 
@@ -103,7 +110,36 @@ public class DailyLogGUI
         shiftButtonBox.getChildren().add(addWorkerButton);
         shiftButtonBox.setSpacing(175);
 		Button deleteWorkerButton = new Button ("Delete Selected");
+		deleteWorkerButton.setOnAction(event -> {
+			
+		    List<Integer> selectedRows = new ArrayList<>(
+		            personnelWorking.getSelectionModel().getSelectedIndices());
+
+		        selectedRows.sort(Comparator.reverseOrder());
+
+		        for (int index : selectedRows)
+		        {
+		            personnelWorking.getItems().remove(index);
+		        }
+		});
 		shiftButtonBox.getChildren().add(deleteWorkerButton);
+		
+		addWorkerButton.setOnAction(event -> 
+		{
+			try
+			{
+				AddShiftWorkerGUI.ShiftWorkeGUIWindow(enteredUsername, userSecurityLevel, mainArea, navBar, personnelWorking);
+			} catch (SQLException e)
+			{
+				Alert failToLoadUsers = new Alert(Alert.AlertType.ERROR);
+				failToLoadUsers.setTitle("Error populating users from database. ");
+				failToLoadUsers.setHeaderText("Please contact IT assistasnce at LukiSoft.");
+				failToLoadUsers.showAndWait();
+				e.printStackTrace();
+				return;
+				
+			}
+		});
 		
 		//event area
 		
@@ -111,6 +147,19 @@ public class DailyLogGUI
 		addDailyEventsHeader.setFill(Styling.logoGradient());
 		addDailyEventsHeader.setFont(Font.font("Menlo",FontWeight.BOLD,18));
 		
+        HBox eventHeaderHBox = new HBox();
+        eventHeaderHBox.setSpacing(350);
+        eventHeaderHBox.setAlignment(Pos.CENTER);
+        Text allAvailableEventsHeader = new Text("All Available Events:");
+        allAvailableEventsHeader.setFill(Styling.logoGradient());
+        allAvailableEventsHeader.setFont(Font.font("Menlo",FontWeight.BOLD,14));
+        
+        Text eventsToBeAddedHeader = new Text("Events For The Day:");
+        eventsToBeAddedHeader.setFill(Styling.logoGradient());
+        eventsToBeAddedHeader.setFont(Font.font("Menlo",FontWeight.BOLD,14));
+		
+        
+        eventHeaderHBox.getChildren().addAll(allAvailableEventsHeader, eventsToBeAddedHeader);
 		
 		HBox eventHBox = new HBox();
 		ListView<EventListItem> eventList = new ListView<>();
@@ -176,7 +225,31 @@ public class DailyLogGUI
 		//event Buttons
 		HBox eventButtons = new HBox();
 		Button addSelected = new Button("Add Selected");
+		addSelected.setOnAction(event ->
+		{
+		    for (EventListItem item : eventList.getSelectionModel().getSelectedItems())
+		    {
+		        if (!selectedEventList.getItems().contains(item))
+		        {
+		            selectedEventList.getItems().add(item);
+		        }
+		    }
+		});
+		
+		
 		Button deleteSelected = new Button ("Remove Selected");
+		deleteSelected.setOnAction(event -> {
+			
+		    List<Integer> selectedRows = new ArrayList<>(
+		    		selectedEventList.getSelectionModel().getSelectedIndices());
+
+		        selectedRows.sort(Comparator.reverseOrder());
+
+		        for (int index : selectedRows)
+		        {
+		        	selectedEventList.getItems().remove(index);
+		        }
+		});
 		eventButtons.setAlignment(Pos.CENTER);
 		eventButtons.setSpacing(175);
 		
@@ -210,6 +283,7 @@ public class DailyLogGUI
 		dailyLogMainArea.getChildren().add(personnelBar);
 		dailyLogMainArea.getChildren().add(shiftButtonBox);
 		dailyLogMainArea.getChildren().add(addDailyEventsHeader);
+		dailyLogMainArea.getChildren().add(eventHeaderHBox);
 		dailyLogMainArea.getChildren().add(eventHBox);
 		dailyLogMainArea.getChildren().add(eventButtons);
 		dailyLogMainArea.getChildren().add(textHeader);
