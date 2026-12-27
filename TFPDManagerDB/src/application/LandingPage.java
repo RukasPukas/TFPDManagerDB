@@ -16,6 +16,7 @@ import javafx.scene.Group;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
+import javafx.scene.control.ListCell;
 import javafx.scene.control.ListView;
 import javafx.scene.control.TextArea;
 
@@ -112,7 +113,48 @@ public class LandingPage
 		ListView<EventListItem> eventList = new ListView<>();
 		eventList.setItems(FXCollections.observableArrayList(EventListRepository.getEvents()));
 		eventList.setStyle("-fx-font-family: 'Menlo'; " + "-fx-font-size: 10px; " +  "-fx-font-weight: bold;");
+		eventList.setCellFactory(list -> new ListCell<EventListItem>() 
+		{
+		    @Override
+		    protected void updateItem(EventListItem item, boolean empty) 
+		    {
+		        super.updateItem(item, empty);
+		        if (empty || item == null)
+		        {
+		            setText(null);
+		            setStyle("");
+		        } 
+		        else {
 
+		            String typeOfCall = item.eventType();
+		            setText(item.toString());
+		            if ("Fire".equalsIgnoreCase(typeOfCall)) 
+		            {
+		                setStyle("-fx-text-fill: #ff6b6b;");
+		            } 
+		            else if ("EMS".equalsIgnoreCase(typeOfCall))
+		            {
+		                setStyle("-fx-text-fill: #4dabf7;");
+		            } 
+		            else  if ("training".equalsIgnoreCase(typeOfCall))
+		            {
+		                setStyle("-fx-text-fill: #C5D126");
+		 
+		            }
+		            else  if ("pr".equalsIgnoreCase(typeOfCall))
+		            {
+		                setStyle("-fx-text-fill: #D618CD");
+		 
+		            }
+		            else   
+		            {
+		                setStyle("-fx-text-fill: #000000");
+		 
+		            }
+		            
+		        }
+	        }
+	    });
 		VBox.setVgrow(eventList, Priority.ALWAYS);
 		eventBoard.getChildren().add(eventList);
 		

@@ -19,4 +19,5 @@
     <fullyQualifiedTypeName name="universal.Styling"/>
     <fullyQualifiedTypeName name="javafx.scene.control.Alert.AlertType"/>
     <fullyQualifiedTypeName name="universal.ChangeRecorderService"/>
+    <fullyQualifiedTypeName name="dailyLogItems.DailyLogGUI"/>
 </qualifiedTypeNameHistroy>
