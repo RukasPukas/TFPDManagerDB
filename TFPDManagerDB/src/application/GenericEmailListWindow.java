@@ -51,6 +51,10 @@ public class GenericEmailListWindow
 			{
 				editRecipientHeader.setText("Configure Gear Washing Recipients");
 			}
+			if(buttonPressed.equals("DailyLog"))
+			{
+				editRecipientHeader.setText("Configure Daily Log Recipients");
+			}
 
 
 			 ObservableList<String> allPersonell =
@@ -113,6 +117,17 @@ public class GenericEmailListWindow
 		                }
 		            }
 		        }
+		        
+		        if ("DailyLog".equals(buttonPressed)) {
+		            var recipients = PopulateLists.getDailyLogRecipients();
+
+		            for (int i = 0; i < allPersonellList.getItems().size(); i++) {
+		                String username = allPersonellList.getItems().get(i);
+		                if (recipients.contains(username)) {
+		                    allPersonellList.getSelectionModel().select(i);
+		                }
+		            }
+		        }
 			mainArea.getChildren().add(allPersonellList);
 			
 			Button saveButton = new Button("Save");
@@ -132,6 +147,21 @@ public class GenericEmailListWindow
 				        new Alert(Alert.AlertType.ERROR, "Could not save recipients.").showAndWait();
 				    }
 				}
+				if("DailyLog".equals(buttonPressed))
+				{
+				    try 
+				    {
+				        PopulateLists.saveDailyLogRecipients(
+				            List.copyOf(allPersonellList.getSelectionModel().getSelectedItems())
+				        );
+				        new Alert(Alert.AlertType.INFORMATION, "Recipients saved.").showAndWait();
+				    } 
+				    catch (SQLException e) {
+				        e.printStackTrace();
+				        new Alert(Alert.AlertType.ERROR, "Could not save recipients.").showAndWait();
+				    }
+				}
+
 
 			});
 			

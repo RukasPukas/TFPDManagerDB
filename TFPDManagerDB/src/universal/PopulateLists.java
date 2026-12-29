@@ -438,6 +438,41 @@ public class PopulateLists
 	    }
 	}
 	
+	public static Set<String> getDailyLogRecipients() throws SQLException {
+	    String sql = "SELECT userName FROM users WHERE dailyLogEmail = TRUE";
+	    Set<String> recipients = new HashSet<>();
+
+	    try (Connection conn = DatabaseConnection.getConnection();
+	         PreparedStatement stmt = conn.prepareStatement(sql);
+	         ResultSet rs = stmt.executeQuery()) {
+	        while (rs.next()) {
+	            recipients.add(rs.getString("userName"));
+	        }
+	    }
+
+	    return recipients;
+	}
+	
+	public static void saveDailyLogRecipients(List<String> selectedUsers)
+	        throws SQLException {
+	    String sql = "UPDATE users SET dailyLogEmail = FALSE";
+
+	    if (!selectedUsers.isEmpty()) {
+	        String placeholders = String.join(", ",
+	                Collections.nCopies(selectedUsers.size(), "?"));
+	        sql = "UPDATE users SET dailyLogEmail = (userName IN ("
+	                + placeholders + "))";
+	    }
+
+	    try (Connection conn = DatabaseConnection.getConnection();
+	         PreparedStatement stmt = conn.prepareStatement(sql)) {
+	        for (int i = 0; i < selectedUsers.size(); i++) {
+	            stmt.setString(i + 1, selectedUsers.get(i));
+	        }
+	        stmt.executeUpdate();
+	    }
+	}
+	
 	public static ObservableList<String> workHourTypes() throws SQLException
 	{
 	    ObservableList<String> selectableWorkTypes =  FXCollections.observableArrayList();

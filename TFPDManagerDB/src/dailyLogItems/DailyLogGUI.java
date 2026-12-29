@@ -268,7 +268,56 @@ public class DailyLogGUI
 		HBox submissionHBox = new HBox();
 		
 		Button saveButton = new Button("Save");
+		saveButton.setOnAction(event ->
+		{
+		    DailyLogData log = DailyLogData.gatherData(
+		        enteredUsername,
+		        eventDatePicker,
+		        personnelWorking,
+		        selectedEventList,
+		        dailyNotes
+		    );
+
+		    try
+		    {
+		        DailyLogDraftRepository.saveDraft(log);
+
+		        new Alert(Alert.AlertType.INFORMATION,
+		            "Daily Log draft saved.").showAndWait();
+		    }
+		    catch (SQLException e)
+		    {
+		        new Alert(Alert.AlertType.ERROR,
+		            "Failed to save Daily Log draft.").showAndWait();
+		        e.printStackTrace();
+		    }
+		});
 		Button loadButton = new Button("Load");
+		loadButton.setOnAction(event ->
+		{
+		    try
+		    {
+		        DailyLogData log = DailyLogDraftRepository.loadDraft(enteredUsername);
+
+		        if (log == null)
+		        {
+		            new Alert(Alert.AlertType.INFORMATION,
+		                "No saved Daily Log draft found.").showAndWait();
+		            return;
+		        }
+
+		        eventDatePicker.setValue(log.logDate());
+		        personnelWorking.getItems().setAll(log.workers());
+		        selectedEventList.getItems().setAll(log.events());
+		        dailyNotes.setText(log.notes());
+		    }
+		    catch (SQLException e)
+		    {
+		        new Alert(Alert.AlertType.ERROR,
+		            "Failed to load Daily Log draft.").showAndWait();
+		        e.printStackTrace();
+		    }
+		});
 		Button submitButton = new Button("Submit");
 		submissionHBox.setAlignment(Pos.CENTER);
 		submissionHBox.setPadding(new Insets(20));

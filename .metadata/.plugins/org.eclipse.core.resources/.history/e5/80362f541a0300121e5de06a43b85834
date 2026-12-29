@@ -1,0 +1,107 @@
+package dailyLogItems;
+
+import application.DatabaseConnection;
+import application.EventListRepository.EventListItem;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.SQLException;
+import java.sql.Date;
+import java.sql.Time;
+import java.time.LocalTime;
+import java.time.format.DateTimeFormatter;
+
+public class DailyLogDraftRepository
+{
+    public static void saveDraft(DailyLogData log) throws SQLException
+    {
+        String deleteSql = """
+            DELETE FROM daily_log_drafts
+            WHERE entered_username = ?
+            """;
+
+        String draftSql = """
+            INSERT INTO daily_log_drafts
+            (entered_username, log_date, notes)
+            VALUES (?, ?, ?)
+            """;
+
+        String workerSql = """
+            INSERT INTO daily_log_draft_workers
+            (entered_username, worker_name, work_type,
+             start_time, end_time, total_hours)
+            VALUES (?, ?, ?, ?, ?, ?)
+            """;
+
+        String eventSql = """
+            INSERT INTO daily_log_draft_events
+            (entered_username, event_id)
+            VALUES (?, ?)
+            """;
+
+        DateTimeFormatter timeFormat = DateTimeFormatter.ofPattern("HHmm");
+
+        try (Connection conn = DatabaseConnection.getConnection())
+        {
+            conn.setAutoCommit(false);
+
+            try
+            {
+                // 1. Delete the user's previous draft.
+                try (PreparedStatement stmt = conn.prepareStatement(deleteSql))
+                {
+                    stmt.setString(1, log.enteredUsername());
+                    stmt.executeUpdate();
+                }
+
+                // 2. Save the new date and notes.
+                try (PreparedStatement stmt = conn.prepareStatement(draftSql))
+                {
+                    stmt.setString(1, log.enteredUsername());
+                    stmt.setDate(2, log.logDate() == null ? null : Date.valueOf(log.logDate()));
+                    stmt.setString(3, log.notes());
+                    stmt.executeUpdate();
+                }
+
+                // 3. Save all workers in the current draft.
+                try (PreparedStatement stmt = conn.prepareStatement(workerSql))
+                {
+                    for (ShiftWorkerRecord worker : log.workers())
+                    {
+                        stmt.setString(1, log.enteredUsername());
+                        stmt.setString(2, worker.worker());
+                        stmt.setString(3, worker.workType());
+                        stmt.setTime(4, Time.valueOf(LocalTime.parse(worker.startTime(), timeFormat)));
+                        stmt.setTime(5, Time.valueOf(LocalTime.parse(worker.endTime(), timeFormat)));
+                        stmt.setDouble(6, worker.totalHours());
+                        stmt.executeUpdate();
+                    }
+                }
+
+                // 4. Save all selected event IDs.
+                try (PreparedStatement stmt = conn.prepareStatement(eventSql))
+                {
+                    for (EventListItem event : log.events())
+                    {
+                        stmt.setString(1, log.enteredUsername());
+                        stmt.setLong(2, event.eventId());
+                        stmt.executeUpdate();
+                    }
+                }
+
+                conn.commit();
+            }
+            catch (SQLException | RuntimeException e)
+            {
+                try
+                {
+                    conn.rollback();
+                }
+                catch (SQLException rollbackError)
+                {
+                    e.addSuppressed(rollbackError);
+                }
+                throw e;
+            }
+        }
+    }
+}

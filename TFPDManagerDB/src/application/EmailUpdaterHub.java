@@ -64,9 +64,10 @@ public class EmailUpdaterHub
 		emailNavBar.setAlignment(Pos.TOP_CENTER);
 		
 		Button gearWashingButton = new Button("Configure Gear Washing Recipients");
+		Button dailyLogButton = new Button("Configure Daily Log Recipients");
 
 		
-		emailNavBar.getChildren().addAll(gearWashingButton);
+		emailNavBar.getChildren().addAll(gearWashingButton, dailyLogButton);
 		for (javafx.scene.Node node : emailNavBar.getChildren()) 
 		{
 			
@@ -102,7 +103,21 @@ public class EmailUpdaterHub
 	    	    return;
 			}
 		});
-		
+		dailyLogButton.setOnAction(event ->
+		{
+			String buttonPressed = "DailyLog";
+			System.out.println(enteredUsername + " pressed daily log recipient configuration button.");
+			try 
+			{
+				GenericEmailListWindow.genericEmailWindow( mainArea,  navBar,  root,  scene,  userSecurityLevel, enteredUsername, buttonPressed);
+			} 
+			catch (SQLException e) 
+			{
+				   e.printStackTrace();
+	    	    new Alert(Alert.AlertType.ERROR, "Failed to load users table..").showAndWait();
+	    	    return;
+			}
+		});
 
 		
 		
