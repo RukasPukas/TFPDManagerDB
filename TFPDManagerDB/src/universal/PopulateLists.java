@@ -15,6 +15,37 @@ import javafx.collections.ObservableList;
 
 public class PopulateLists 
 {
+	public static ObservableList<String> selectEMSCalltype() throws SQLException
+	{
+	    ObservableList<String> selectableEMSCallTypes =  FXCollections.observableArrayList();
+
+
+		    
+	        String emsCallTypesSQL = """
+	                SELECT type_of_call
+	                FROM emscalltypes
+	                WHERE type_of_call IS NOT NULL
+	                ORDER BY type_of_call ASC
+	                """;
+
+	        
+	        try (Connection connection = DatabaseConnection.getConnection(); 
+	        		PreparedStatement checkStatement = connection.prepareStatement(emsCallTypesSQL)) 
+	        {
+
+
+	            
+	            try (ResultSet results = checkStatement.executeQuery())
+	            {
+	                while (results.next())
+	                {
+	                	selectableEMSCallTypes.add(results.getString("type_of_call"));
+	                }
+	            }
+	        }
+
+	    return selectableEMSCallTypes;
+	}
 	
 	public static ObservableList<String> selectableDestinationsService() throws SQLException
 	{
@@ -79,6 +110,38 @@ public class PopulateLists
 	        }
 
 	    return selectableEMSMA;
+	}
+	
+	public static ObservableList<String> populateEMSCallTypes() throws SQLException
+	{
+	    ObservableList<String> selectableEMSCallTypes =  FXCollections.observableArrayList();
+
+
+		    
+	        String emsCallTypeSQL = """
+	                SELECT type_of_call
+	                FROM emscalltypes
+	                WHERE type_of_call IS NOT NULL
+	                ORDER BY type_of_call ASC
+	                """;
+
+	        
+	        try (Connection connection = DatabaseConnection.getConnection(); 
+	        		PreparedStatement checkStatement = connection.prepareStatement(emsCallTypeSQL)) 
+	        {
+
+
+	            
+	            try (ResultSet results = checkStatement.executeQuery())
+	            {
+	                while (results.next())
+	                {
+	                	selectableEMSCallTypes.add(results.getString("type_of_call"));
+	                }
+	            }
+	        }
+
+	    return selectableEMSCallTypes;
 	}
 	
 	

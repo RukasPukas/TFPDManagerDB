@@ -466,12 +466,25 @@ public class EMSEvent
         GridPane.setMargin(destinationComboBox, new Insets(0, 0, 0, 150));
         destinationComboBox.setStyle("-fx-font-family: 'Menlo';" +"-fx-font-weight: bold;" +"-fx-font-size: 14px;");
         destinationComboBox.disableProperty().bind(dispositionComboBox.valueProperty().isNotEqualTo("Treat/Transport"));
-		
+        
+        Text callTypePrompt = new Text("Call Type:");
+        callTypePrompt.setFill(Styling.logoGradient());
+        callTypePrompt.setFont(Font.font("Menlo",FontWeight.BOLD,18));
+        GridPane.setMargin(callTypePrompt, new Insets(0, 15, 50, 0));
+        
+        ObservableList<String> selectableCallTypes = PopulateLists.populateEMSCallTypes();
+        ComboBox<String> callTypeComboBox = new ComboBox<>(selectableCallTypes);
+        callTypeComboBox.setPromptText("Call Type:");
+        callTypeComboBox.setPrefWidth(225);
+        callTypeComboBox.setCursor(Cursor.HAND);
+        callTypeComboBox.setStyle("-fx-font-family: 'Menlo';" +"-fx-font-weight: bold;" +"-fx-font-size: 14px;");
         
         EMSDispositionGP.add(dispositionPrompt, 0, 0);
         EMSDispositionGP.add(dispositionComboBox, 1, 0);
         EMSDispositionGP.add(destinationPrompt, 2, 0);
         EMSDispositionGP.add(destinationComboBox, 2, 0);
+        EMSDispositionGP.add(callTypePrompt, 0, 1);
+        EMSDispositionGP.add(callTypeComboBox, 1, 1);
 
         
 		//Submit button VBox Area
@@ -626,6 +639,13 @@ public class EMSEvent
 		    			}
 		    		}
 		    	}
+		    	//Get call type section---------------------------------------------------------------
+		    	String callTypeSelection = callTypeComboBox.getSelectionModel().getSelectedItem();
+		    	if(callTypeSelection == null)
+		    	{
+	    	        new Alert(Alert.AlertType.ERROR,"Select a call type.").showAndWait();
+	    	        return;
+		    	}
 		    
 		    //End Disposition/Destination Authentication Section -------------------------------------
 		    	
@@ -646,11 +666,12 @@ public class EMSEvent
 		    	System.out.println("PD Department Making Request: " + pdRequestR);
 		    	System.out.println("Disposition Type: " + dispositionSelection);
 		    	System.out.println("Destination: " + destinationSelection);
+		    	System.out.println("Call Type: " + callTypeSelection);
 		    	//-----------------------------end console display-----------------------------------------------
 		    	
 		    	EMSCall call = new EMSCall(eventDate, runYearText, runNumberText, callTime, selectedApparatusToReturn,selectedCallLead,
 		    			additionalPersonnelToReturn, mutualAidComboBoxSelection, mutualAidDepartmentToReturn, pdRequested, pdRequestR,
-		    			dispositionSelection, destinationSelection);
+		    			dispositionSelection, destinationSelection, callTypeSelection);
 		    		
 		    	
 	    	//END START GATHERING INFORMATION--------------------------------------------------------------------------------------------------

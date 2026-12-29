@@ -97,6 +97,28 @@ public class ConfigureListWidow
 			
 			}
     	}
+    	
+    	if(listPopulatorToRun.equals("selectEMSCalltype"))
+    	{
+    		headerContent = "Edit EMS Call Type List";
+    		tableToEdit = "emscalltypes";
+    		columnToEdit = "type_of_call";
+    		configureListPage.setTitle("Edit EMS Call Types");
+    		
+    		try 
+    		{
+				listContent = FXCollections.observableArrayList(PopulateLists.selectEMSCalltype());
+			} 
+    		catch (SQLException e) {
+				System.out.println("Error loading EMS call type list.");
+				Alert tableNotFound = new Alert(Alert.AlertType.ERROR);
+				tableNotFound.setTitle("Error loading EMS call type list. ");
+				tableNotFound.setHeaderText("Please contact IT assistance at LukiSoft.");
+				tableNotFound.showAndWait();
+				return;
+			
+			}
+    	}
     	else if(listPopulatorToRun.equals("selectDispositionsService"))
     	{
     		configureListPage.setTitle("Edit EMS Dispositions");

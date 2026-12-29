@@ -1,5 +1,5 @@
-2026/12/28-17:55:02.802 6ca8 Recovering log #134
-2026/12/28-17:55:02.802 6ca8 Level-0 table #136: started
-2026/12/28-17:55:02.805 6ca8 Level-0 table #136: 124 bytes OK
-2026/12/28-17:55:02.814 6ca8 Delete type=0 #134
-2026/12/28-17:55:02.814 6ca8 Delete type=3 #132
+2026/12/28-20:56:12.870 37ac Recovering log #143
+2026/12/28-20:56:12.870 37ac Level-0 table #146: started
+2026/12/28-20:56:12.873 37ac Level-0 table #146: 124 bytes OK
+2026/12/28-20:56:12.887 37ac Delete type=0 #143
+2026/12/28-20:56:12.887 37ac Delete type=3 #141

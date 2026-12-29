@@ -17,7 +17,7 @@
     <fullyQualifiedTypeName name="universal.AddListItemService"/>
     <fullyQualifiedTypeName name="javafx.scene.control.Alert.AlertType"/>
     <fullyQualifiedTypeName name="universal.ChangeRecorderService"/>
-    <fullyQualifiedTypeName name="dailyLogItems.DailyLogGUI"/>
     <fullyQualifiedTypeName name="universal.Styling"/>
     <fullyQualifiedTypeName name="universal.PopulateLists"/>
+    <fullyQualifiedTypeName name="dailyLogItems.DailyLogGUI"/>
 </qualifiedTypeNameHistroy>

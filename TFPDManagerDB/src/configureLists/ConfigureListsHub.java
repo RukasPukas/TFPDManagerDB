@@ -49,6 +49,12 @@ public class ConfigureListsHub
 			ConfigureListWidow.showWindow( enteredUsername,  userSecurityLevel,  mainArea,  navBar,   listPopulatorToRun);
 		
 		});
+		Button emsCallTypes = new Button("EMS Call Types");
+		emsCallTypes.setOnAction
+		(event ->{
+			listPopulatorToRun = "selectEMSCalltype";
+			ConfigureListWidow.showWindow( enteredUsername,  userSecurityLevel,  mainArea,  navBar,   listPopulatorToRun);
+		});
 		Button emsDispositions = new Button("EMS Disposition Types");
 		emsDispositions.setOnAction
 		(event ->{
@@ -126,7 +132,7 @@ public class ConfigureListsHub
 		buttonContainer.setAlignment(Pos.TOP_CENTER);
 
 		buttonContainer.getChildren().addAll(
-		    departmentVehicles, emsDispositions, emsMAOptions,
+		    departmentVehicles, emsCallTypes, emsDispositions, emsMAOptions,
 		    fireDepartments, fireDispositions, gearWashingReasons,
 		    hospitalDestinations, pdOptions, prLocations, trainingTypes,
 		    workHourTypes

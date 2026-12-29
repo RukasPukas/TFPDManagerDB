@@ -9,6 +9,7 @@
 		<item key="incremental" value="false"/>
 		<item key="isRegEx" value="false"/>
 		<list key="findhistory">
+			<item value="disposition"/>
 			<item value="combobox"/>
 			<item value="combo"/>
 			<item value=".9"/>
@@ -23,7 +24,6 @@
 			<item value="callInformationArea"/>
 			<item value="Illegal"/>
 			<item value="inset"/>
-			<item value="LukiSoft"/>
 		</list>
 		<list key="replacehistory">
 		</list>
