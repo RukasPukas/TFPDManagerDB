@@ -23,8 +23,8 @@ public class EMSCallRepository {
                 event_id, run_number_year, run_number, call_time,
                 apparatus, call_lead, additional_personnel,
                 mutual_aid_given_received, mutual_aid_source,
-                pd_request, pd_request_source, disposition, destination, callType, rosc
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                pd_request, pd_request_source, disposition, destination, callType, rosc, fdassist
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
             """;
 
         Date eventDate = Date.valueOf(call.getEventDate()); // yyyy-MM-dd
@@ -70,6 +70,7 @@ public class EMSCallRepository {
                     stmt.setString(13, call.getDestination());
                     stmt.setString(14, call.getCallType());
                     stmt.setString(15, call.getRosc());
+                    stmt.setString(16, call.getFireAssistance());
                     stmt.executeUpdate();
                 }
 

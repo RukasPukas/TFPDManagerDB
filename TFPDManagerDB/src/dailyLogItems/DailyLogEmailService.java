@@ -84,12 +84,30 @@ public class DailyLogEmailService
                     worker.totalHours()
                 ));
         }
-
+        
+     // ---------------- UPDATED SECTION ----------------
+        int emsCount = 0;
+        int fireCount = 0;
+        int fdAssistCount = 0;
 
         StringBuilder events = new StringBuilder();
 
         for (EventListItem event : log.events())
         {
+            if ("EMS".equalsIgnoreCase(event.eventType()))
+            {
+                emsCount++;
+
+                if (hasFDAssist(event.eventId()))
+                {
+                    fdAssistCount++;
+                }
+            }
+            else if ("FIRE".equalsIgnoreCase(event.eventType()))
+            {
+                fireCount++;
+            }
+
             String eventInformation = event.toString();
             String callType = getCallType(event);
 
@@ -105,6 +123,9 @@ public class DailyLogEmailService
         {
             events.append("<li>No events reported.</li>");
         }
+
+        int totalCalls = emsCount + fireCount;
+        // -------------------------------------------------
 
         String notes = log.notes().isBlank()
             ? "No additional notes."
@@ -141,6 +162,12 @@ public class DailyLogEmailService
                         </table>
 
                         <h2 style="color:#234C6B;">Events</h2>
+						 <div style="background:#ebeced;padding:15px;border-radius:8px;">
+						    <strong>Total Calls: %d</strong><br>
+						    EMS Calls: %d<br>
+						    Fire Calls: %d<br>
+						    EMS Calls Requiring FD Assist: %d
+						</div>
                         <ul style="padding:20px 35px;background:#ebeced;border-radius:8px;">
                             %s
                         </ul>
@@ -162,9 +189,10 @@ public class DailyLogEmailService
                 </div>
             </body>
             </html>
-            """.formatted(date, escapeHtml(log.enteredUsername()),
-                          workers.toString(), events.toString(), notes),
-            "text/html; charset=UTF-8");
+			""".formatted(date, escapeHtml(log.enteredUsername()),
+			        workers.toString(), totalCalls, emsCount,
+			        fireCount, fdAssistCount, events.toString(), notes),
+			"text/html; charset=UTF-8");
      // ---------------- START NEW CODE ----------------
         MimeBodyPart logoPart = new MimeBodyPart();
 
@@ -199,6 +227,29 @@ public class DailyLogEmailService
         System.out.println("Daily Log email was sent.");
     }
     
+
+    private static boolean hasFDAssist(long eventId)
+            throws SQLException
+    {
+        String sql = "SELECT fdassist FROM ems_runs WHERE event_id = ?";
+
+        try (Connection conn = DatabaseConnection.getConnection();
+             PreparedStatement stmt = conn.prepareStatement(sql))
+        {
+            stmt.setLong(1, eventId);
+
+            try (ResultSet rs = stmt.executeQuery())
+            {
+                if (rs.next())
+                {
+                    return "YES".equalsIgnoreCase(rs.getString("fdassist"));
+                }
+            }
+        }
+
+        return false;
+    }
+
 
     private static String getCallType(EventListItem event)
             throws SQLException

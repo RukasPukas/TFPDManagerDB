@@ -399,6 +399,8 @@ public class EMSEvent
 	            return cell;
 	        });
 	        allEMSMAList.disableProperty().bind(MACBox.getSelectionModel().selectedIndexProperty().isEqualTo(0));
+	        
+
 		//-------------------------------------------------------------------------------------------------------------------------------
         Text pdRequestPrompt = new Text("Requested by PD:");
         pdRequestPrompt.setFill(Styling.logoGradient());
@@ -428,7 +430,6 @@ public class EMSEvent
         EMSCallLeadSectionGP.add(mutualAidPrompt, 0, 1);
         EMSCallLeadSectionGP.add(MACBox, 1, 1);
         EMSCallLeadSectionGP.add(allEMSMAList, 1, 2);
-        EMSCallLeadSectionGP.add(pdRequestPrompt, 3, 2);
         EMSCallLeadSectionGP.add(pdCB, 3, 3);
         EMSCallLeadSectionGP.add(pdComboBox, 3, 4);
         
@@ -480,13 +481,23 @@ public class EMSEvent
         callTypeComboBox.setCursor(Cursor.HAND);
         callTypeComboBox.setStyle("-fx-font-family: 'Menlo';" +"-fx-font-weight: bold;" +"-fx-font-size: 14px;");
         
+    	//FD Assistance 
+        Text fdAssistancePrompt = new Text("Fire Assistance Requested?:");
+        fdAssistancePrompt.setFill(Styling.logoGradient());
+        fdAssistancePrompt.setFont(Font.font("Menlo",FontWeight.BOLD,18));
+        GridPane.setMargin(fdAssistancePrompt, new Insets(0, 0, 50, 25));
+    	CheckBox fireAssistanceCB = new CheckBox();
+    	GridPane.setMargin(fireAssistanceCB, new Insets(0, 0, 50, 275));
+    	fireAssistanceCB.setSelected(false);
+        
         EMSDispositionGP.add(dispositionPrompt, 0, 0);
         EMSDispositionGP.add(dispositionComboBox, 1, 0);
         EMSDispositionGP.add(destinationPrompt, 2, 0);
         EMSDispositionGP.add(destinationComboBox, 2, 0);
         EMSDispositionGP.add(callTypePrompt, 0, 1);
         EMSDispositionGP.add(callTypeComboBox, 1, 1);
-
+        EMSDispositionGP.add(fdAssistancePrompt, 2, 1);
+        EMSDispositionGP.add(fireAssistanceCB, 2, 1);
         
 		//Submit button VBox Area
 		VBox emsSubmitVBox = new VBox();
@@ -595,6 +606,8 @@ public class EMSEvent
 		    	    mutualAidDepartmentToReturn = String.join(", ", mutualAidDepartmentsSelected);
 		    	}
 		    	
+
+		    	
 	    	//End Mutual Aid Authentication Section --------------------------------------------------
 	    	//PD Authentication Section --------------------------------------------------------------
 		    	String pdRequestR;
@@ -640,6 +653,18 @@ public class EMSEvent
 		    			}
 		    		}
 		    	}
+		    	//Get Fire Assistance Request---------------------------------------------------------
+		    	
+		    	String fireAssistanceRequested = "NO";
+		    	if(fireAssistanceCB.isSelected())
+		    	{
+		    		fireAssistanceRequested = "YES";
+		    	}
+		    	
+		    	
+		    	
+		    	
+		    	//end fire assistance request --------------------------------------------------------
 		    	//Get call type section---------------------------------------------------------------
 		    	String callTypeSelection = callTypeComboBox.getSelectionModel().getSelectedItem();
 		    	String roscSelection = "NO";
@@ -694,11 +719,12 @@ public class EMSEvent
 		    	System.out.println("Destination: " + destinationSelection);
 		    	System.out.println("Call Type: " + callTypeSelection);
 		    	System.out.println("ROSC: " + roscSelection);
+		    	System.out.println("Fire Assistance Requested: " + fireAssistanceRequested);
 		    	//-----------------------------end console display-----------------------------------------------
 		    	
 		    	EMSCall call = new EMSCall(eventDate, runYearText, runNumberText, callTime, selectedApparatusToReturn,selectedCallLead,
 		    			additionalPersonnelToReturn, mutualAidComboBoxSelection, mutualAidDepartmentToReturn, pdRequested, pdRequestR,
-		    			dispositionSelection, destinationSelection, callTypeSelection, roscSelection);
+		    			dispositionSelection, destinationSelection, callTypeSelection, roscSelection, fireAssistanceRequested);
 		    		
 		    	
 	    	//END START GATHERING INFORMATION--------------------------------------------------------------------------------------------------
