@@ -47,9 +47,26 @@ public class DailyLogDraftRepository
         try (Connection conn = DatabaseConnection.getConnection())
         {
             conn.setAutoCommit(false);
+            
 
             try
             {
+                try (PreparedStatement stmt = conn.prepareStatement("""
+                        SELECT submission_status FROM daily_log_drafts
+                        WHERE entered_username = ? FOR UPDATE
+                        """))
+                    {
+                        stmt.setString(1, log.enteredUsername());
+
+                        try (ResultSet rs = stmt.executeQuery())
+                        {
+                            if (rs.next() && !"DRAFT".equals(rs.getString("submission_status")))
+                            {
+                                throw new SQLException(
+                                    "Hours already recorded. Finish the pending submission first.");
+                            }
+                        }
+                    }
                 // 1. Delete the user's previous draft.
                 try (PreparedStatement stmt = conn.prepareStatement(deleteSql))
                 {
@@ -229,4 +246,140 @@ public class DailyLogDraftRepository
             }
         }
     }
+    
+    public static void publishWorkHours(String username) throws SQLException
+    {
+        String lockSql = """
+            SELECT submission_status FROM daily_log_drafts
+            WHERE entered_username = ? FOR UPDATE
+            """;
+
+        String hoursSql = """
+            INSERT INTO work_hours
+            (work_date, worker_name, work_type, start_time,
+             end_time, total_hours, submitted_by)
+            SELECT d.log_date, w.worker_name, w.work_type,
+                   w.start_time, w.end_time, w.total_hours,
+                   d.entered_username
+            FROM daily_log_draft_workers w
+            JOIN daily_log_drafts d
+                ON w.entered_username = d.entered_username
+            WHERE d.entered_username = ?
+            """;
+
+        String statusSql = """
+            UPDATE daily_log_drafts SET submission_status = 'HOURS_SAVED'
+            WHERE entered_username = ?
+            """;
+
+        try (Connection conn = DatabaseConnection.getConnection())
+        {
+            conn.setAutoCommit(false);
+
+            try
+            {
+                try (PreparedStatement stmt = conn.prepareStatement(lockSql))
+                {
+                    stmt.setString(1, username);
+
+                    try (ResultSet rs = stmt.executeQuery())
+                    {
+                        if (!rs.next())
+                        {
+                            throw new SQLException("No saved draft found.");
+                        }
+
+                        if (!"DRAFT".equals(rs.getString("submission_status")))
+                        {
+                            conn.commit();
+                            return;
+                        }
+                    }
+                }
+
+                try (PreparedStatement stmt = conn.prepareStatement(hoursSql))
+                {
+                    stmt.setString(1, username);
+
+                    if (stmt.executeUpdate() == 0)
+                    {
+                        throw new SQLException("No employee hours to record.");
+                    }
+                }
+
+                try (PreparedStatement stmt = conn.prepareStatement(statusSql))
+                {
+                    stmt.setString(1, username);
+                    stmt.executeUpdate();
+                }
+
+                conn.commit();
+            }
+            catch (SQLException | RuntimeException e)
+            {
+                try
+                {
+                    conn.rollback();
+                }
+                catch (SQLException rollbackError)
+                {
+                    e.addSuppressed(rollbackError);
+                }
+                throw e;
+            }
+        }
+    }
+    
+    public static String getSubmissionStatus(String enteredUsername) throws SQLException
+    {
+        String sql = """
+            SELECT submission_status FROM daily_log_drafts
+            WHERE entered_username = ?
+            """;
+
+        try (Connection conn = DatabaseConnection.getConnection();
+             PreparedStatement stmt = conn.prepareStatement(sql))
+        {
+            stmt.setString(1, enteredUsername);
+
+            try (ResultSet rs = stmt.executeQuery())
+            {
+                return rs.next() ? rs.getString("submission_status") : null;
+            }
+        }
+    }
+
+    public static boolean changeSubmissionStatus(String enteredUsername,
+            String previousStatus, String newStatus) throws SQLException
+    {
+        String sql = """
+            UPDATE daily_log_drafts SET submission_status = ?
+            WHERE entered_username = ? AND submission_status = ?
+            """;
+
+        try (Connection conn = DatabaseConnection.getConnection();
+             PreparedStatement stmt = conn.prepareStatement(sql))
+        {
+            stmt.setString(1, newStatus);
+            stmt.setString(2, enteredUsername);
+            stmt.setString(3, previousStatus);
+            return stmt.executeUpdate() == 1;
+        }
+    }
+
+    public static void clearSubmittedDraft(String enteredUsername) throws SQLException
+    {
+        String sql = """
+            DELETE FROM daily_log_drafts
+            WHERE entered_username = ? AND submission_status = 'SENT'
+            """;
+
+        try (Connection conn = DatabaseConnection.getConnection();
+             PreparedStatement stmt = conn.prepareStatement(sql))
+        {
+            stmt.setString(1, enteredUsername);
+            stmt.executeUpdate();
+        }
+    }
+    
 }

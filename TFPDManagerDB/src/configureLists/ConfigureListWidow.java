@@ -388,7 +388,8 @@ public class ConfigureListWidow
       		    System.out.println(("Column to be edited: " + finalColumnToEdit));
       		    if(itemToDelete.equals("Treat/Transport") || itemToDelete.equals("Regular Shift")|| itemToDelete.equals("Voluntary Over Time")
       		    		|| itemToDelete.equals("Mandatory Over Time")|| itemToDelete.equals("Bereavement Leave")|| itemToDelete.equals("Vacation Time")
-      		    		|| itemToDelete.equals("Sick Time")|| itemToDelete.equals("Shift Trade")|| itemToDelete.equals("Training Time"))
+      		    		|| itemToDelete.equals("Sick Time")|| itemToDelete.equals("Shift Trade")|| itemToDelete.equals("Training Time")
+  		    			|| itemToDelete.equals("Cardiac Arrest"))
       		    	{
       		    	Alert cannotAlert = new Alert(Alert.AlertType.WARNING);
       		    	cannotAlert.setTitle("Protected Item");

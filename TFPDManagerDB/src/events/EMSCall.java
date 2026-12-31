@@ -15,12 +15,13 @@ public class EMSCall extends EventInformationSuper
     private final String dispositionR;
     private final String destinationR;
     private final String callTypeR;
+    private final String roscAchievedR;
 
     public EMSCall(String eventDate, String runNumberYear, String runNumber,
                    int callTime, String apparatus, String callLead, String additionalPersonnel,
                    String mutualAidGivenReceived, String mutualAidSource,
                    String pdRequest, String pdRequestSource,
-                   String disposition, String destination, String callType) {
+                   String disposition, String destination, String callType, String roscAchieved) {
         super("EMS", eventDate);
         this.runNumberYearR = runNumberYear;
         this.runNumberR = runNumber;
@@ -35,6 +36,7 @@ public class EMSCall extends EventInformationSuper
         this.dispositionR = disposition;
         this.destinationR = destination;
         this.callTypeR = callType;
+        this.roscAchievedR = roscAchieved;
     }
 
     public String getRunNumberYear() { return runNumberYearR; }
@@ -50,4 +52,5 @@ public class EMSCall extends EventInformationSuper
     public String getDisposition() { return dispositionR; }
     public String getDestination() { return destinationR; }
     public String getCallType() {return callTypeR;}
+    public String getRosc() {return roscAchievedR;}
 }

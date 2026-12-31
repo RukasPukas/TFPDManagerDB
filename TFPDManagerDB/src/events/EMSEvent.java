@@ -27,6 +27,7 @@ import universal.PopulateLists;
 import universal.Styling;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
+import javafx.scene.control.ButtonType;
 import javafx.scene.control.CheckBox;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.DatePicker;
@@ -641,11 +642,36 @@ public class EMSEvent
 		    	}
 		    	//Get call type section---------------------------------------------------------------
 		    	String callTypeSelection = callTypeComboBox.getSelectionModel().getSelectedItem();
+		    	String roscSelection = "NO";
 		    	if(callTypeSelection == null)
 		    	{
 	    	        new Alert(Alert.AlertType.ERROR,"Select a call type.").showAndWait();
 	    	        return;
 		    	}
+		    	if(callTypeSelection.equals("Cardiac Arrest"))
+		    	{
+		    		Alert roscAlert = new Alert(Alert.AlertType.CONFIRMATION,"Was there ROSC?", ButtonType.YES, ButtonType.NO);
+
+		    			roscAlert.setTitle("ROSC Confirmation");
+		    			roscAlert.setHeaderText(null);
+
+		    			ButtonType response = roscAlert.showAndWait().orElse(null);
+
+		    			if (response == null)
+		    			{
+		    			    return;
+		    			}
+		    			else if (response == ButtonType.YES)
+		    			{
+		    			    roscSelection = "YES";
+		    			}
+		    			else
+		    			{
+		    			    roscSelection = "NO";
+		    			}
+		    	}
+		    	
+		    	
 		    
 		    //End Disposition/Destination Authentication Section -------------------------------------
 		    	
@@ -667,11 +693,12 @@ public class EMSEvent
 		    	System.out.println("Disposition Type: " + dispositionSelection);
 		    	System.out.println("Destination: " + destinationSelection);
 		    	System.out.println("Call Type: " + callTypeSelection);
+		    	System.out.println("ROSC: " + roscSelection);
 		    	//-----------------------------end console display-----------------------------------------------
 		    	
 		    	EMSCall call = new EMSCall(eventDate, runYearText, runNumberText, callTime, selectedApparatusToReturn,selectedCallLead,
 		    			additionalPersonnelToReturn, mutualAidComboBoxSelection, mutualAidDepartmentToReturn, pdRequested, pdRequestR,
-		    			dispositionSelection, destinationSelection, callTypeSelection);
+		    			dispositionSelection, destinationSelection, callTypeSelection, roscSelection);
 		    		
 		    	
 	    	//END START GATHERING INFORMATION--------------------------------------------------------------------------------------------------

@@ -12,6 +12,7 @@ import application.EventListRepository.EventListItem;
 import events.EventHub;
 import events.PRCall;
 import events.PRRepository;
+import jakarta.mail.MessagingException;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.geometry.Insets;
@@ -21,6 +22,7 @@ import javafx.scene.Group;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
+import javafx.scene.control.ButtonType;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.DatePicker;
 import javafx.scene.control.ListCell;
@@ -319,6 +321,173 @@ public class DailyLogGUI
 		    }
 		});
 		Button submitButton = new Button("Submit");
+		// ------------------ DAILY LOG SUBMISSION ------------------
+
+		submitButton.setOnAction(event ->
+		{
+		    boolean hoursRecorded = false;
+		    boolean emailSent = false;
+
+		    try
+		    {
+		        String status = DailyLogDraftRepository.getSubmissionStatus(enteredUsername);
+
+		        // First submission: gather, validate, and publish hours.
+		        if (status == null || "DRAFT".equals(status))
+		        {
+		            DailyLogData log = DailyLogData.gatherData(
+		                enteredUsername, eventDatePicker, personnelWorking,
+		                selectedEventList, dailyNotes);
+
+		            if (log.logDate() == null)
+		            {
+		                new Alert(Alert.AlertType.ERROR,
+		                    "Select a Daily Log date.").showAndWait();
+		                return;
+		            }
+
+		            if (log.workers().isEmpty())
+		            {
+		                new Alert(Alert.AlertType.ERROR,
+		                    "Add at least one employee.").showAndWait();
+		                return;
+		            }
+
+		            DailyLogDraftRepository.saveDraft(log);
+		            DailyLogDraftRepository.publishWorkHours(enteredUsername);
+		        }
+
+		        hoursRecorded = true;
+		        status = DailyLogDraftRepository.getSubmissionStatus(enteredUsername);
+
+		        if ("SENDING".equals(status))
+		        {
+		            new Alert(Alert.AlertType.WARNING,
+		                "Work hours are recorded, but the previous email attempt " +
+		                "is in progress or unconfirmed. Contact IT before retrying.")
+		                .showAndWait();
+		            return;
+		        }
+
+		        // If the previous email failed, retry only the email.
+		        if ("EMAIL_FAILED".equals(status))
+		        {
+		            Alert retryAlert = new Alert(Alert.AlertType.CONFIRMATION,
+		                "Hours are already recorded. Have you verified that the " +
+		                "previous email did not reach recipients? Retry email only?",
+		                ButtonType.YES, ButtonType.NO);
+
+		            if (retryAlert.showAndWait().orElse(ButtonType.NO) != ButtonType.YES)
+		            {
+		                return;
+		            }
+		        }
+
+		        // Send the saved Daily Log, not the potentially edited form.
+		        if (!"SENT".equals(status))
+		        {
+		            DailyLogData savedLog = DailyLogDraftRepository.loadDraft(enteredUsername);
+
+		            if (savedLog == null)
+		            {
+		                throw new SQLException("Saved Daily Log not found.");
+		            }
+
+		            if (!DailyLogDraftRepository.changeSubmissionStatus(
+		                    enteredUsername, status, "SENDING"))
+		            {
+		                new Alert(Alert.AlertType.WARNING,
+		                    "Submission status changed. Please reload.").showAndWait();
+		                return;
+		            }
+
+		            try
+		            {
+		                DailyLogEmailService.sendDailyLog(savedLog);
+		                emailSent = true;
+		            }
+		            catch (SQLException | MessagingException | RuntimeException e)
+		            {
+		                try
+		                {
+		                    DailyLogDraftRepository.changeSubmissionStatus(
+		                        enteredUsername, "SENDING", "EMAIL_FAILED");
+		                }
+		                catch (SQLException statusError)
+		                {
+		                    e.addSuppressed(statusError);
+		                }
+
+		                try
+		                {
+		                    ChangeRecorderService.logChange(enteredUsername,
+		                        "Daily Log for " + savedLog.logDate() +
+		                        ": work hours recorded, email delivery not confirmed.");
+		                }
+		                catch (SQLException logError)
+		                {
+		                    e.addSuppressed(logError);
+		                }
+
+		                e.printStackTrace();
+
+		                new Alert(Alert.AlertType.WARNING,
+		                    "Employee work hours have been recorded successfully, " +
+		                    "but Daily Log email delivery could not be confirmed. " +
+		                    "The draft has been retained.").showAndWait();
+		                return;
+		            }
+
+		            if (!DailyLogDraftRepository.changeSubmissionStatus(
+		                    enteredUsername, "SENDING", "SENT"))
+		            {
+		                throw new SQLException("Could not finalize email status.");
+		            }
+		        }
+		        else
+		        {
+		            emailSent = true;
+		        }
+
+		        // Both hours and email succeeded. Clear the saved draft.
+		        DailyLogDraftRepository.clearSubmittedDraft(enteredUsername);
+
+		        new Alert(Alert.AlertType.INFORMATION,
+		            "Daily Log submitted successfully. Work hours recorded and email sent.")
+		            .showAndWait();
+
+		        eventDatePicker.setValue(null);
+		        personnelWorking.getItems().clear();
+		        selectedEventList.getItems().clear();
+		        dailyNotes.clear();
+				mainArea.getChildren().clear();
+				String changeNotes = " has successfully created a new daily log for the date of: " + eventDatePicker;
+				ChangeRecorderService.logChange(enteredUsername, changeNotes);
+				System.out.println(enteredUsername +" daily log submission successful. Returning to main menu...");
+				UserOptionsHub.showUserOptionsWindow(enteredUsername, userSecurityLevel, mainArea, navBar, root, scene);
+				
+		    }
+		    catch (SQLException e)
+		    {
+		        e.printStackTrace();
+
+		        String message = emailSent
+		            ? "Hours recorded and email sent, but finalizing the draft failed."
+		            : hoursRecorded
+		                ? "Hours recorded, but the submission could not be completed."
+		                : "Failed to submit Daily Log. Check the database before retrying.";
+
+		        new Alert(Alert.AlertType.ERROR, message).showAndWait();
+		    }
+		});
+
+		// ---------------- END DAILY LOG SUBMISSION ----------------
+		
+		
+		
+		
+		
+		
 		submissionHBox.setAlignment(Pos.CENTER);
 		submissionHBox.setPadding(new Insets(20));
 		submissionHBox.setSpacing(50);

@@ -1,73 +1,32 @@
-0:02:12 Tab2 StartNav36 #typed
-0:02:12 Tab2 FinishNav35
-0:02:12 Tab2 PageLoad
-0:02:12 Tab2 FinishNav36
-0:02:12 Tab2 PageLoad
-0:02:12 Tab1 StartNav37 #typed
-0:02:12 Tab1 FinishNav37 ERR_ABORTED
-0:02:12 Tab1 StartNav38 #typed
-0:02:12 Tab2 StartNav39 #typed
-0:02:12 Tab1 FinishNav38
-0:02:12 Tab1 PageLoad
-0:02:12 Tab2 FinishNav39
-0:02:12 Tab2 PageLoad
-0:02:18 Memory Pressure: Moderate
-0:02:26 Memory Pressure: None
-0:02:40 Microsoft.BrowserList.AddBrowser
-0:02:40 Browser3 Insert active Tab3 at 0
-0:02:40 Tab3 StartNav40 #auto_toplevel
-0:02:40 Tab3 StartNav41 #typed
-0:02:40 Tab3 FinishNav40
-0:02:40 Tab3 PageLoad
-0:02:40 Tab3 FinishNav41
-0:02:40 Tab3 PageLoad
-0:02:41 Tab3 StartNav42 #typed
-0:02:41 Tab3 FinishNav42
-0:02:41 Tab3 PageLoad
-0:02:42 Tab3 StartNav43 #typed
-0:02:42 Tab3 FinishNav43
-0:02:42 Tab3 PageLoad
-0:02:43 Tab3 StartNav44 #typed
-0:02:43 Tab3 FinishNav44
-0:02:43 Tab3 PageLoad
-0:02:45 Tab3 StartNav45 #typed
-0:02:45 Tab3 FinishNav45
-0:02:45 Tab3 PageLoad
-0:02:46 Tab3 StartNav46 #typed
-0:02:46 Tab3 FinishNav46
-0:02:46 Tab3 PageLoad
-0:02:49 Tab3 StartNav47 #typed
-0:02:49 Tab3 FinishNav47
-0:02:49 Tab3 PageLoad
-0:02:51 Tab3 StartNav48 #typed
-0:02:51 Tab3 FinishNav48
-0:02:51 Tab3 PageLoad
-0:02:57 Tab3 StartNav49 #typed
-0:02:57 Tab3 FinishNav49
-0:02:57 Tab3 PageLoad
-0:03:00 Memory Pressure: Moderate
-0:03:01 Tab3 StartNav50 #typed
-0:03:01 Tab3 FinishNav50
-0:03:01 Tab3 PageLoad
-0:03:10 Memory Pressure: Moderate
-0:03:20 Memory Pressure: Moderate
-0:03:30 Memory Pressure: Moderate
-0:03:40 Memory Pressure: Moderate
-0:03:44 Memory Pressure: None
-0:03:58 Memory Pressure: Moderate
-0:04:08 Memory Pressure: Moderate
-0:04:08 Memory Pressure: None
-0:04:12 Memory Pressure: Moderate
-0:04:22 Memory Pressure: Moderate
-0:04:24 Memory Pressure: None
-0:04:51 Memory Pressure: Moderate
-0:04:55 Memory Pressure: None
-0:05:19 Memory Pressure: Moderate
-0:05:25 Memory Pressure: None
-0:05:34 Tab3 StartNav51 #typed
-0:05:34 Tab3 FinishNav51
-0:05:34 Tab3 PageLoad
-0:05:45 Tab3 StartNav52 #typed
-0:05:45 Tab3 FinishNav52
-0:05:45 Tab3 PageLoad
-0:05:46 Microsoft.Shutdown.OnWindowClosing
+0:08:08 Memory Pressure: Moderate
+0:08:10 Tab3 StartNav34 #typed
+0:08:10 Tab3 FinishNav34
+0:08:10 Tab3 PageLoad
+0:08:11 Tab3 StartNav35 #typed
+0:08:11 Tab3 FinishNav35
+0:08:11 Tab3 PageLoad
+0:08:18 Memory Pressure: Moderate
+0:08:28 Memory Pressure: Moderate
+0:08:38 Memory Pressure: Moderate
+0:08:48 Memory Pressure: Moderate
+0:08:58 Memory Pressure: Moderate
+0:09:08 Memory Pressure: Moderate
+0:09:18 Memory Pressure: Moderate
+0:09:22 Memory Pressure: None
+0:09:24 Memory Pressure: Moderate
+0:09:34 Memory Pressure: Moderate
+0:09:44 Memory Pressure: Moderate
+0:09:54 Memory Pressure: Moderate
+0:10:04 Memory Pressure: Moderate
+0:10:14 Memory Pressure: Moderate
+0:10:24 Memory Pressure: Moderate
+0:10:34 Memory Pressure: Moderate
+0:10:40 Memory Pressure: None
+0:10:48 Memory Pressure: Moderate
+0:10:58 Memory Pressure: Moderate
+0:11:08 Memory Pressure: Moderate
+0:11:18 Memory Pressure: Moderate
+0:11:20 Memory Pressure: None
+0:11:28 Memory Pressure: Moderate
+0:11:30 Memory Pressure: None
+0:11:31 Microsoft.Shutdown.OnWindowClosing
